@@ -17,7 +17,7 @@ geos.finishGEOS()
 <a name="exp_module_geos--geos.finishGEOS_r"></a>
 
 ## ~~geos.finishGEOS\_r ⇒ <code>null</code> ⏏~~
-***Deprecated***
+***in 3.5.0, replaced by GEOS_finish_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>null</code> - void  

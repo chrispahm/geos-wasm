@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSGetInteriorRingN"></a>
 
-## geos.GEOSGetInteriorRingN ⇒ <code>number</code> ⏏
+## geos.GEOSGetInteriorRingN ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the N'th ring for a Polygon input.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ Returns the N'th ring for a Polygon input.
 ---
 <a name="exp_module_geos--geos.GEOSGetInteriorRingN_r"></a>
 
-## geos.GEOSGetInteriorRingN\_r ⇒ <code>number</code> ⏏
+## geos.GEOSGetInteriorRingN\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the N'th ring for a Polygon input.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |

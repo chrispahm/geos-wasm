@@ -153,11 +153,11 @@ Iterate over all items in the GEOSSTRtree. This will not cause the tree to be co
 ---
 <a name="exp_module_geos--geos.GEOSSTRtree_nearest"></a>
 
-## geos.GEOSSTRtree\_nearest ⇒ <code>number</code> ⏏
+## geos.GEOSSTRtree\_nearest ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the nearest item in the GEOSSTRtree to the supplied geometry. All items in the tree MUST be of type GEOSGeometry. If this is not the case, use GEOSSTRtree_nearest_generic() instead. The tree will automatically be constructed if necessary, after which no more items may be added.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - a const pointer to the nearest GEOSGeometry in the tree to 'geom', or NULL in case of exception  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - a const pointer to the nearest GEOSGeometry in the tree to 'geom', or NULL in case of exception  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -168,11 +168,11 @@ Returns the nearest item in the GEOSSTRtree to the supplied geometry. All items 
 ---
 <a name="exp_module_geos--geos.GEOSSTRtree_nearest_generic"></a>
 
-## geos.GEOSSTRtree\_nearest\_generic ⇒ <code>number</code> ⏏
+## geos.GEOSSTRtree\_nearest\_generic ⇒ [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) ⏏
 Returns the nearest item in the GEOSSTRtree to the supplied item The tree will automatically be constructed if necessary, after which no more items may be added.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - a const pointer to the nearest item in the tree to item, or NULL in case of exception  
+**Returns**: [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) - a const pointer to the nearest item in the tree to item, or NULL in case of exception  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -186,11 +186,11 @@ Returns the nearest item in the GEOSSTRtree to the supplied item The tree will a
 ---
 <a name="exp_module_geos--geos.GEOSSTRtree_nearest_generic_r"></a>
 
-## geos.GEOSSTRtree\_nearest\_generic\_r ⇒ <code>number</code> ⏏
+## geos.GEOSSTRtree\_nearest\_generic\_r ⇒ [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) ⏏
 Returns the nearest item in the GEOSSTRtree to the supplied item The tree will automatically be constructed if necessary, after which no more items may be added.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - a const pointer to the nearest item in the tree to item, or NULL in case of exception  
+**Returns**: [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) - a const pointer to the nearest item in the tree to item, or NULL in case of exception  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -205,11 +205,11 @@ Returns the nearest item in the GEOSSTRtree to the supplied item The tree will a
 ---
 <a name="exp_module_geos--geos.GEOSSTRtree_nearest_r"></a>
 
-## geos.GEOSSTRtree\_nearest\_r ⇒ <code>number</code> ⏏
+## geos.GEOSSTRtree\_nearest\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the nearest item in the GEOSSTRtree to the supplied geometry. All items in the tree MUST be of type GEOSGeometry. If this is not the case, use GEOSSTRtree_nearest_generic() instead. The tree will automatically be constructed if necessary, after which no more items may be added.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - a const pointer to the nearest GEOSGeometry in the tree to 'geom', or NULL in case of exception  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - a const pointer to the nearest GEOSGeometry in the tree to 'geom', or NULL in case of exception  
 
 | Param | Type | Description |
 | --- | --- | --- |

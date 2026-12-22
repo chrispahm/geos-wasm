@@ -15,7 +15,7 @@ Merges a set of LineStrings, joining them at nodes which have cardinality 2. Lin
 <a name="exp_module_geos--geos.GEOSLineMergeDirected"></a>
 
 ## geos.GEOSLineMergeDirected ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Merges a set of LineStrings, joining them at nodes which have cardinality 2. and where the lines have the same direction. This means that lines do not have their direction reversed.
+Merges a set of LineStrings,* joining them at nodes which have cardinality 2. and where the lines have the same direction. This means that lines do not have their direction reversed.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The merged linework. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -29,7 +29,7 @@ Merges a set of LineStrings, joining them at nodes which have cardinality 2. and
 <a name="exp_module_geos--geos.GEOSLineMergeDirected_r"></a>
 
 ## geos.GEOSLineMergeDirected\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Merges a set of LineStrings, joining them at nodes which have cardinality 2. and where the lines have the same direction. This means that lines do not have their direction reversed.
+Merges a set of LineStrings,* joining them at nodes which have cardinality 2. and where the lines have the same direction. This means that lines do not have their direction reversed.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The merged linework. Caller is responsible for freeing with GEOSGeom_destroy().  

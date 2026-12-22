@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSPointOnSurface"></a>
 
 ## geos.GEOSPointOnSurface ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns a point that is inside the boundary of a polygonal geometry.
+Returns a 2D point that is inside the boundary of a polygonal geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A point that is inside the input Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -15,7 +15,7 @@ Returns a point that is inside the boundary of a polygonal geometry.
 <a name="exp_module_geos--geos.GEOSPointOnSurface_r"></a>
 
 ## geos.GEOSPointOnSurface\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns a point that is inside the boundary of a polygonal geometry.
+Returns a 2D point that is inside the boundary of a polygonal geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A point that is inside the input Caller is responsible for freeing with GEOSGeom_destroy().  

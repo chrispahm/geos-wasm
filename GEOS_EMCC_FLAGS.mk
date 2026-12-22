@@ -22,15 +22,29 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSBufferWithStyle_r',\
   '_GEOSBuildArea_r',\
   '_GEOSClipByRect_r',\
+  '_GEOSClusterDBSCAN_r',\
+  '_GEOSClusterEnvelopeDistance_r',\
+  '_GEOSClusterEnvelopeIntersects_r',\
+  '_GEOSClusterGeometryDistance_r',\
+  '_GEOSClusterGeometryIntersects_r',\
+  '_GEOSClusterInfo_destroy_r',\
+  '_GEOSClusterInfo_getClustersForInputs_r',\
+  '_GEOSClusterInfo_getClusterSize_r',\
+  '_GEOSClusterInfo_getInputsForClusterN_r',\
+  '_GEOSClusterInfo_getNumClusters_r',\
   '_GEOSConcaveHull_r',\
   '_GEOSConcaveHullByLength_r',\
   '_GEOSConcaveHullOfPolygons_r',\
   '_GEOSConstrainedDelaunayTriangulation_r',\
   '_GEOSContains_r',\
+  '_GEOSContext_setCurveToLineParams_r',\
   '_GEOSContext_setErrorHandler_r',\
   '_GEOSContext_setErrorMessageHandler_r',\
+  '_GEOSContext_setInterruptCallback_r',\
+  '_GEOSContext_setLineToCurveParams_r',\
   '_GEOSContext_setNoticeHandler_r',\
   '_GEOSContext_setNoticeMessageHandler_r',\
+  '_GEOSContext_setProgressCallback_r',\
   '_GEOSConvexHull_r',\
   '_GEOSCoordSeq_clone_r',\
   '_GEOSCoordSeq_copyFromArrays_r',\
@@ -38,8 +52,10 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSCoordSeq_copyToArrays_r',\
   '_GEOSCoordSeq_copyToBuffer_r',\
   '_GEOSCoordSeq_create_r',\
+  '_GEOSCoordSeq_createWithDimensions_r',\
   '_GEOSCoordSeq_destroy_r',\
   '_GEOSCoordSeq_getDimensions_r',\
+  '_GEOSCoordSeq_getM_r',\
   '_GEOSCoordSeq_getOrdinate_r',\
   '_GEOSCoordSeq_getSize_r',\
   '_GEOSCoordSeq_getX_r',\
@@ -47,19 +63,33 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSCoordSeq_getXYZ_r',\
   '_GEOSCoordSeq_getY_r',\
   '_GEOSCoordSeq_getZ_r',\
+  '_GEOSCoordSeq_hasM_r',\
+  '_GEOSCoordSeq_hasZ_r',\
   '_GEOSCoordSeq_isCCW_r',\
+  '_GEOSCoordSeq_setM_r',\
   '_GEOSCoordSeq_setOrdinate_r',\
   '_GEOSCoordSeq_setX_r',\
   '_GEOSCoordSeq_setXY_r',\
   '_GEOSCoordSeq_setXYZ_r',\
   '_GEOSCoordSeq_setY_r',\
   '_GEOSCoordSeq_setZ_r',\
+  '_GEOSCoverageClean_r',\
+  '_GEOSCoverageCleanParams_create_r',\
+  '_GEOSCoverageCleanParams_destroy_r',\
+  '_GEOSCoverageCleanParams_setGapMaximumWidth_r',\
+  '_GEOSCoverageCleanParams_setOverlapMergeStrategy_r',\
+  '_GEOSCoverageCleanParams_setSnappingDistance_r',\
+  '_GEOSCoverageCleanWithParams_r',\
+  '_GEOSCoverageEdges_r',\
   '_GEOSCoverageIsValid_r',\
   '_GEOSCoverageSimplifyVW_r',\
   '_GEOSCoverageUnion_r',\
   '_GEOSCoveredBy_r',\
   '_GEOSCovers_r',\
   '_GEOSCrosses_r',\
+  '_GEOSCurveToLine_r',\
+  '_GEOSCurveToLineParams_setMaxDeviation_r',\
+  '_GEOSCurveToLineParams_setMaxStepDegrees_r',\
   '_GEOSDelaunayTriangulation_r',\
   '_GEOSDensify_r',\
   '_GEOSDifference_r',\
@@ -81,6 +111,8 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSGeoJSONReader_readGeometry_r',\
   '_GEOSGeoJSONWriter_create_r',\
   '_GEOSGeoJSONWriter_destroy_r',\
+  '_GEOSGeoJSONWriter_getOutputDimension_r',\
+  '_GEOSGeoJSONWriter_setOutputDimension_r',\
   '_GEOSGeoJSONWriter_writeGeometry_r',\
   '_GEOSGeom_clone_r',\
   '_GEOSGeom_createCircularString_r',\
@@ -116,6 +148,7 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSGeom_setPrecision_r',\
   '_GEOSGeom_setUserData_r',\
   '_GEOSGeom_transformXY_r',\
+  '_GEOSGeom_transformXYZ_r',\
   '_GEOSGeomFromHEX_buf_r',\
   '_GEOSGeomFromWKB_buf_r',\
   '_GEOSGeomFromWKT_r',\
@@ -134,17 +167,22 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSGeomType_r',\
   '_GEOSGeomTypeId_r',\
   '_GEOSGetCentroid_r',\
+  '_GEOSGetCurveN_r',\
   '_GEOSGetExteriorRing_r',\
   '_GEOSGetGeometryN_r',\
   '_GEOSGetInteriorRingN_r',\
   '_GEOSGetNumCoordinates_r',\
+  '_GEOSGetNumCurves_r',\
   '_GEOSGetNumGeometries_r',\
   '_GEOSGetNumInteriorRings_r',\
   '_GEOSGetSRID_r',\
+  '_GEOSGridIntersectionFractions_r',\
   '_GEOSHasM_r',\
   '_GEOSHasZ_r',\
   '_GEOSHausdorffDistance_r',\
   '_GEOSHausdorffDistanceDensify_r',\
+  '_GEOSHausdorffDistanceDensifyWithPoints_r',\
+  '_GEOSHausdorffDistanceWithPoints_r',\
   '_GEOSHilbertCode_r',\
   '_GEOSInterpolate_r',\
   '_GEOSInterpolateNormalized_r',\
@@ -155,6 +193,7 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSisEmpty_r',\
   '_GEOSisRing_r',\
   '_GEOSisSimple_r',\
+  '_GEOSisSimpleDetail_r',\
   '_GEOSisValid_r',\
   '_GEOSisValidDetail_r',\
   '_GEOSisValidReason_r',\
@@ -163,6 +202,10 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSLineMerge_r',\
   '_GEOSLineMergeDirected_r',\
   '_GEOSLineSubstring_r',\
+  '_GEOSLineToCurve_r',\
+  '_GEOSLineToCurveParams_setMaxAngleDifferenceDegrees_r',\
+  '_GEOSLineToCurveParams_setMaxStepDegrees_r',\
+  '_GEOSLineToCurveParams_setRadiusTolerance_r',\
   '_GEOSMakeValid_r',\
   '_GEOSMakeValidParams_create_r',\
   '_GEOSMakeValidParams_destroy_r',\
@@ -174,6 +217,7 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSMinimumClearance_r',\
   '_GEOSMinimumClearanceLine_r',\
   '_GEOSMinimumRotatedRectangle_r',\
+  '_GEOSMinimumSpanningTree_r',\
   '_GEOSMinimumWidth_r',\
   '_GEOSNearestPoints_r',\
   '_GEOSNode_r',\
@@ -222,6 +266,7 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSSimplify_r',\
   '_GEOSSingleSidedBuffer_r',\
   '_GEOSSnap_r',\
+  '_GEOSSplit_r',\
   '_GEOSSTRtree_build_r',\
   '_GEOSSTRtree_create_r',\
   '_GEOSSTRtree_destroy_r',\
@@ -231,6 +276,7 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSSTRtree_nearest_r',\
   '_GEOSSTRtree_query_r',\
   '_GEOSSTRtree_remove_r',\
+  '_GEOSSubdivideByGrid_r',\
   '_GEOSSymDifference_r',\
   '_GEOSSymDifferencePrec_r',\
   '_GEOSTopologyPreserveSimplify_r',\
@@ -271,5 +317,9 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSWKTWriter_setOutputDimension_r',\
   '_GEOSWKTWriter_setRoundingPrecision_r',\
   '_GEOSWKTWriter_setTrim_r',\
-  '_GEOSWKTWriter_write_r'\
+  '_GEOSWKTWriter_write_r',\
+  '_GEOSCurveToLineParams_create',\
+  '_GEOSCurveToLineParams_destroy',\
+  '_GEOSLineToCurveParams_create',\
+  '_GEOSLineToCurveParams_destroy'\
 ]"

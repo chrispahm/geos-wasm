@@ -4,6 +4,42 @@ import process from 'process'
 
 const { GEOS_VERSION } = JSON.parse(readFileSync('package.json', 'utf-8'))
 
+// These parameter lifecycle functions have no reentrant variant and no
+// detailed Doxygen entry, but are required by the curve conversion API.
+const standaloneFunctions = [
+  {
+    name: 'GEOSCurveToLineParams_create',
+    type: 'function',
+    returnType: 'GEOSCurveToLineParams *',
+    description: 'Create default parameters for curve linearization.',
+    returns: 'A newly allocated parameter object. Free with GEOSCurveToLineParams_destroy().'
+  },
+  {
+    name: 'GEOSCurveToLineParams_destroy',
+    type: 'function',
+    returnType: 'void',
+    description: 'Destroy curve linearization parameters.',
+    parameters: [{ name: 'params', description: 'The parameter object to destroy.', type: 'GEOSCurveToLineParams *' }],
+    returns: 'void'
+  },
+  {
+    name: 'GEOSLineToCurveParams_create',
+    type: 'function',
+    returnType: 'GEOSLineToCurveParams *',
+    description: 'Create default parameters for line-to-curve conversion.',
+    returns: 'A newly allocated parameter object. Free with GEOSLineToCurveParams_destroy().'
+  },
+  {
+    name: 'GEOSLineToCurveParams_destroy',
+    type: 'function',
+    returnType: 'void',
+    description: 'Destroy line-to-curve conversion parameters.',
+    parameters: [{ name: 'params', description: 'The parameter object to destroy.', type: 'GEOSLineToCurveParams *' }],
+    returns: 'void'
+  }
+]
+const standaloneFunctionNames = new Set(standaloneFunctions.map((func) => func.name))
+
 const generateGeosFunctions = (html) => {
   // Read and parse HTML file
   const dom = new JSDOM(html)
@@ -210,18 +246,30 @@ const generateGeosFunctions = (html) => {
     return itemObj
   }
 
+  functions.push(...standaloneFunctions.filter((standalone) =>
+    !functions.some((func) => func.name === standalone.name)
+  ))
+
   // Process reentrant functions and functions with only see_also
   for (const func of functions) {
     if (func.name.endsWith('_r') && func.see_also) {
       const baseFunc = functions.find((f) => f.name === func.see_also[0])
       if (baseFunc) {
         func.description = baseFunc.description
-        func.parameters = func.parameters.map((param, i) => {
-          // use the description from the base function
-          if (i < 1) return param
-          param.description = baseFunc.parameters[i - 1].description
-          return param
-        })
+        const firstParameter = func.parameters?.[0]
+        const contextParameter = firstParameter?.type?.startsWith('GEOSContextHandle')
+          ? firstParameter
+          : {
+              name: 'handle',
+              description: 'A pointer to the GEOS context handle.',
+              type: 'GEOSContextHandle_t'
+            }
+        // Doxygen omits unnamed parameters from the detailed signature. Use
+        // the base function to restore the complete reentrant signature.
+        func.parameters = [
+          contextParameter,
+          ...(baseFunc.parameters || []).map((param) => ({ ...param }))
+        ]
         func.returns = baseFunc.returns
 
         // If it's a reentrant function (_r suffix)
@@ -255,8 +303,10 @@ const generateGeosFunctions = (html) => {
     'unsigned char *': 'StringPointer',
     'double *': 'NumberPointer',
     'const double *': 'NumberPointer',
+    'float *': 'NumberPointer',
     'unsigned int *': 'NumberPointer',
     'size_t *': 'NumberPointer',
+    'const size_t *': 'NumberPointer',
 
     // Generic pointer types
     'void *': 'Pointer',
@@ -275,7 +325,7 @@ const generateGeosFunctions = (html) => {
       '',
       '// typedefs',
       `/**
- * A pointer to a char * string. 
+ * A pointer to a char * string.
  * Can be created using const ptr = geos.Module.stringToNewUTF8(someString)
  * Can be converted to JS using const str = geos.Module.UTF8ToString(ptr)
  * @typedef {number} StringPointer
@@ -435,6 +485,12 @@ const generateGeosFunctions = (html) => {
           )
         } else if (func.name === 'GEOSversion') {
           lines.push(`  geos.${func.name} = Module.cwrap('GEOSversion', 'string', [])`)
+        } else if (standaloneFunctionNames.has(func.name)) {
+          const paramTypes = func.parameters?.map(() => 'number') || []
+          const returnType = func.returnType === 'void' ? 'null' : 'number'
+          lines.push(
+            `  geos.${func.name} = Module.cwrap('${func.name}', '${returnType}', ${JSON.stringify(paramTypes)})`
+          )
         } else {
           lines.push(`  geos.${func.name} = null`)
         }
@@ -467,7 +523,7 @@ const generateGeosFunctions = (html) => {
   '_free',\\
   '_malloc',\\
 ` + functions
-      .filter((func) => (func.name.endsWith('_r') && func.name !== 'initGEOS_r') || func.name === 'GEOSversion')
+      .filter((func) => (func.name.endsWith('_r') && func.name !== 'initGEOS_r') || func.name === 'GEOSversion' || standaloneFunctionNames.has(func.name))
       .map((func) => `  '_${func.name}'`)
       .join(',\\\n') +
       '\\\n]"'

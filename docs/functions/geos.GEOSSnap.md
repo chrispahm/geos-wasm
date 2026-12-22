@@ -25,8 +25,8 @@ Snaps the vertices and segments of the first geometry to vertices of the second 
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g1 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | An input geometry |
-| g2 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | A geometry to snap the input to |
+| input | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | An input geometry |
+| snap_target | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | A geometry to snap the input to |
 | tolerance | <code>number</code> | Snapping tolerance |
 
 

@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSSingleSidedBuffer"></a>
 
 ## ~~geos.GEOSSingleSidedBuffer ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***in 3.3.0, use GEOSOffsetCurve() instead***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -20,10 +20,10 @@
 <a name="exp_module_geos--geos.GEOSSingleSidedBuffer_r"></a>
 
 ## ~~geos.GEOSSingleSidedBuffer\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***in 3.3.0, use GEOSOffsetCurve() instead***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |

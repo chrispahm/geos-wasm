@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSOffsetCurve"></a>
 
 ## geos.GEOSOffsetCurve ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Generates offset curve line(s) for a geometry. Handles all geometry types as input.
+Generates offset curve line(s) for a geometry. Handles all non-curved geometry types as input. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The offset geometry. Returns NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -19,7 +19,7 @@ Generates offset curve line(s) for a geometry. Handles all geometry types as inp
 <a name="exp_module_geos--geos.GEOSOffsetCurve_r"></a>
 
 ## geos.GEOSOffsetCurve\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Generates offset curve line(s) for a geometry. Handles all geometry types as input.
+Generates offset curve line(s) for a geometry. Handles all non-curved geometry types as input. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The offset geometry. Returns NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  

@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromHEX_buf"></a>
 
 ## ~~geos.GEOSGeomFromHEX\_buf ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKBReader and GEOSWKBReader_readHEX()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -16,10 +16,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromHEX_buf_r"></a>
 
 ## ~~geos.GEOSGeomFromHEX\_buf\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKBReader and GEOSWKBReader_readHEX_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -32,10 +32,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromWKB_buf"></a>
 
 ## ~~geos.GEOSGeomFromWKB\_buf ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKBReader and GEOSWKBWriter_read()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -47,10 +47,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromWKB_buf_r"></a>
 
 ## ~~geos.GEOSGeomFromWKB\_buf\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKBReader and GEOSWKBReader_read_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -63,10 +63,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromWKT"></a>
 
 ## ~~geos.GEOSGeomFromWKT ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKTReader and GEOSWKTReader_read_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -77,10 +77,10 @@
 <a name="exp_module_geos--geos.GEOSGeomFromWKT_r"></a>
 
 ## ~~geos.GEOSGeomFromWKT\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***use GEOSWKTReader and GEOSWKTReader_read_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -92,21 +92,21 @@
 <a name="exp_module_geos--geos.GEOSGeomGetEndPoint"></a>
 
 ## geos.GEOSGeomGetEndPoint ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the last point of a LineString
+Return the last point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
 <a name="exp_module_geos--geos.GEOSGeomGetEndPoint_r"></a>
 
 ## geos.GEOSGeomGetEndPoint\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the last point of a LineString
+Return the last point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
@@ -114,14 +114,14 @@ Return the last point of a LineString
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
 <a name="exp_module_geos--geos.GEOSGeomGetLength"></a>
 
 ## geos.GEOSGeomGetLength ⇒ <code>number</code> ⏏
-Calculate the length of a LineString. Only works for LineString inputs, returns exception otherwise.
+Calculate the length of a LineString, CircularString, or CompoundCurve.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception.  
@@ -136,7 +136,7 @@ Calculate the length of a LineString. Only works for LineString inputs, returns 
 <a name="exp_module_geos--geos.GEOSGeomGetLength_r"></a>
 
 ## geos.GEOSGeomGetLength\_r ⇒ <code>number</code> ⏏
-Calculate the length of a LineString. Only works for LineString inputs, returns exception otherwise.
+Calculate the length of a LineString, CircularString, or CompoundCurve.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception.  
@@ -183,21 +183,21 @@ Returns the M coordinate, for a Point input, or an exception otherwise.
 <a name="exp_module_geos--geos.GEOSGeomGetNumPoints"></a>
 
 ## geos.GEOSGeomGetNumPoints ⇒ <code>number</code> ⏏
-Returns the number of points, for a LineString input, or an exception otherwise.
+Return the number of points in a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - Number of points, -1 on exception  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input LineString geometry |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
 <a name="exp_module_geos--geos.GEOSGeomGetNumPoints_r"></a>
 
 ## geos.GEOSGeomGetNumPoints\_r ⇒ <code>number</code> ⏏
-Returns the number of points, for a LineString input, or an exception otherwise.
+Return the number of points in a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - Number of points, -1 on exception  
@@ -205,21 +205,21 @@ Returns the number of points, for a LineString input, or an exception otherwise.
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input LineString geometry |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
 <a name="exp_module_geos--geos.GEOSGeomGetPointN"></a>
 
 ## geos.GEOSGeomGetPointN ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the N'th point of a LineString
+Return the N'th point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 | n | <code>number</code> | Index of desired point (zero based) |
 
 
@@ -227,7 +227,7 @@ Return the N'th point of a LineString
 <a name="exp_module_geos--geos.GEOSGeomGetPointN_r"></a>
 
 ## geos.GEOSGeomGetPointN\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the N'th point of a LineString
+Return the N'th point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
@@ -235,7 +235,7 @@ Return the N'th point of a LineString
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 | n | <code>number</code> | Index of desired point (zero based) |
 
 
@@ -243,21 +243,21 @@ Return the N'th point of a LineString
 <a name="exp_module_geos--geos.GEOSGeomGetStartPoint"></a>
 
 ## geos.GEOSGeomGetStartPoint ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the first point of a LineString
+Return the first point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
 <a name="exp_module_geos--geos.GEOSGeomGetStartPoint_r"></a>
 
 ## geos.GEOSGeomGetStartPoint\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Return the first point of a LineString
+Return the first point of a linear geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A Point geometry. Caller must free with GEOSGeom_destroy() NULL on exception.  
@@ -265,7 +265,7 @@ Return the first point of a LineString
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry, must be a LineString, CircularString, or CompoundCurve |
 
 
 ---
@@ -364,11 +364,11 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 ---
 <a name="exp_module_geos--geos.GEOSGeomToHEX_buf"></a>
 
-## ~~geos.GEOSGeomToHEX\_buf ⇒ <code>number</code> ⏏~~
-***Deprecated***
+## ~~geos.GEOSGeomToHEX\_buf ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
+***use GEOSWKBWriter and GEOSWKBWriter_writeHEX()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - unsigned  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - unsigned char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -379,11 +379,11 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 ---
 <a name="exp_module_geos--geos.GEOSGeomToHEX_buf_r"></a>
 
-## ~~geos.GEOSGeomToHEX\_buf\_r ⇒ <code>number</code> ⏏~~
-***Deprecated***
+## ~~geos.GEOSGeomToHEX\_buf\_r ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
+***use GEOSWKBWriter and GEOSWKBWriter_writeHEX_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - unsigned  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - unsigned char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -395,11 +395,11 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 ---
 <a name="exp_module_geos--geos.GEOSGeomToWKB_buf"></a>
 
-## ~~geos.GEOSGeomToWKB\_buf ⇒ <code>number</code> ⏏~~
-***Deprecated***
+## ~~geos.GEOSGeomToWKB\_buf ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
+***use GEOSWKBWriter and GEOSWKBWriter_write()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - unsigned  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - unsigned char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -410,11 +410,11 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 ---
 <a name="exp_module_geos--geos.GEOSGeomToWKB_buf_r"></a>
 
-## ~~geos.GEOSGeomToWKB\_buf\_r ⇒ <code>number</code> ⏏~~
-***Deprecated***
+## ~~geos.GEOSGeomToWKB\_buf\_r ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
+***use GEOSWKBWriter and GEOSWKBWriter_write_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - unsigned  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - unsigned char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -427,10 +427,10 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 <a name="exp_module_geos--geos.GEOSGeomToWKT"></a>
 
 ## ~~geos.GEOSGeomToWKT ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
-***Deprecated***
+***use GEOSWKTWriter and GEOSWKTWriter_write()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - char*  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -441,10 +441,10 @@ Returns the Z coordinate, for a Point input, or an exception otherwise.
 <a name="exp_module_geos--geos.GEOSGeomToWKT_r"></a>
 
 ## ~~geos.GEOSGeomToWKT\_r ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏~~
-***Deprecated***
+***use GEOSWKTWriter and GEOSWKTWriter_write_r()***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - char*  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - char *  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -936,7 +936,7 @@ Creates a polygon geometry from linear ring geometries.
 Create a rectangular polygon from bounding coordinates. Will return a point geometry if width and height are 0.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -953,7 +953,7 @@ Create a rectangular polygon from bounding coordinates. Will return a point geom
 Create a rectangular polygon from bounding coordinates. Will return a point geometry if width and height are 0.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1025,11 +1025,11 @@ Return all distinct vertices of input geometry as a MultiPoint. Note that only 2
 ---
 <a name="exp_module_geos--geos.GEOSGeom_getCoordSeq"></a>
 
-## geos.GEOSGeom\_getCoordSeq ⇒ <code>number</code> ⏏
-Return the coordinate sequence underlying the given geometry (Must be a LineString, LinearRing or Point). Do not directly free the coordinate sequence, it is owned by the parent geometry.
+## geos.GEOSGeom\_getCoordSeq ⇒ [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) ⏏
+Return the coordinate sequence underlying the given geometry (Must be a LineString, LinearRing, CircularString, or Point). Do not directly free the coordinate sequence, it is owned by the parent geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - Coordinate sequence or NULL on exception.  
+**Returns**: [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) - Coordinate sequence or NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1039,11 +1039,11 @@ Return the coordinate sequence underlying the given geometry (Must be a LineStri
 ---
 <a name="exp_module_geos--geos.GEOSGeom_getCoordSeq_r"></a>
 
-## geos.GEOSGeom\_getCoordSeq\_r ⇒ <code>number</code> ⏏
-Return the coordinate sequence underlying the given geometry (Must be a LineString, LinearRing or Point). Do not directly free the coordinate sequence, it is owned by the parent geometry.
+## geos.GEOSGeom\_getCoordSeq\_r ⇒ [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) ⏏
+Return the coordinate sequence underlying the given geometry (Must be a LineString, LinearRing, CircularString, or Point). Do not directly free the coordinate sequence, it is owned by the parent geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - Coordinate sequence or NULL on exception.  
+**Returns**: [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) - Coordinate sequence or NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1113,7 +1113,7 @@ Return the planar dimensionality of the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getExtent"></a>
 
 ## geos.GEOSGeom\_getExtent ⇒ <code>number</code> ⏏
-Finds the extent (minimum and maximum X and Y value) of the geometry. Raises an exception for empty geometry input.
+Finds the extent (minimum and maximum X and Y value) of the geometry's envelope.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception  
@@ -1131,7 +1131,7 @@ Finds the extent (minimum and maximum X and Y value) of the geometry. Raises an 
 <a name="exp_module_geos--geos.GEOSGeom_getExtent_r"></a>
 
 ## geos.GEOSGeom\_getExtent\_r ⇒ <code>number</code> ⏏
-Finds the extent (minimum and maximum X and Y value) of the geometry. Raises an exception for empty geometry input.
+Finds the extent (minimum and maximum X and Y value) of the geometry's envelope.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception  
@@ -1208,7 +1208,7 @@ Return the anonymous "user data" for this geometry. User data must be managed by
 <a name="exp_module_geos--geos.GEOSGeom_getXMax"></a>
 
 ## geos.GEOSGeom\_getXMax ⇒ <code>number</code> ⏏
-Finds the maximum X value in the geometry.
+Get the maximum X value of the geometry's envelope. For linear geometry types, this is the same as the maximum X coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1223,7 +1223,7 @@ Finds the maximum X value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getXMax_r"></a>
 
 ## geos.GEOSGeom\_getXMax\_r ⇒ <code>number</code> ⏏
-Finds the maximum X value in the geometry.
+Get the maximum X value of the geometry's envelope. For linear geometry types, this is the same as the maximum X coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1239,7 +1239,7 @@ Finds the maximum X value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getXMin"></a>
 
 ## geos.GEOSGeom\_getXMin ⇒ <code>number</code> ⏏
-Finds the minimum X value in the geometry.
+Gets the minimum X value of the geometry's envelope. For linear geometry types, this is the same as the minimum X coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1254,7 +1254,7 @@ Finds the minimum X value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getXMin_r"></a>
 
 ## geos.GEOSGeom\_getXMin\_r ⇒ <code>number</code> ⏏
-Finds the minimum X value in the geometry.
+Gets the minimum X value of the geometry's envelope. For linear geometry types, this is the same as the minimum X coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1270,7 +1270,7 @@ Finds the minimum X value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getYMax"></a>
 
 ## geos.GEOSGeom\_getYMax ⇒ <code>number</code> ⏏
-Finds the maximum Y value in the geometry.
+Gets the maximum Y value of the geometry's envelope. For linear geometry types, this is the same as the maximum Y coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1285,7 +1285,7 @@ Finds the maximum Y value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getYMax_r"></a>
 
 ## geos.GEOSGeom\_getYMax\_r ⇒ <code>number</code> ⏏
-Finds the maximum Y value in the geometry.
+Gets the maximum Y value of the geometry's envelope. For linear geometry types, this is the same as the maximum Y coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1301,7 +1301,7 @@ Finds the maximum Y value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getYMin"></a>
 
 ## geos.GEOSGeom\_getYMin ⇒ <code>number</code> ⏏
-Finds the minimum Y value in the geometry.
+Gets the minimum Y value of the geometry's envelope. For linear geometry types, this is the same as the minimum Y coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1316,7 +1316,7 @@ Finds the minimum Y value in the geometry.
 <a name="exp_module_geos--geos.GEOSGeom_getYMin_r"></a>
 
 ## geos.GEOSGeom\_getYMin\_r ⇒ <code>number</code> ⏏
-Finds the minimum Y value in the geometry.
+Gets the minimum Y value of the geometry's envelope. For linear geometry types, this is the same as the minimum Y coordinate value.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 0 on exception  
@@ -1436,6 +1436,39 @@ Apply XY coordinate transform callback to all coordinates in a copy of input geo
 | --- | --- | --- |
 | g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry |
 | callback | [<code>GEOSTransformXYCallback</code>](/typedefs-enums/typedefs-enums.html#GEOSTransformXYCallback) | a function to be executed for each coordinate in the geometry. The callback takes 3 parameters: x and y coordinate values to be updated and a void userdata pointer. |
+| userdata | [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) | an optional pointer to pe passed to 'callback' as an argument |
+
+
+---
+<a name="exp_module_geos--geos.GEOSGeom_transformXYZ"></a>
+
+## geos.GEOSGeom\_transformXYZ ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
+Apply XYZ coordinate transform callback to all coordinates in a copy of input geometry. If the callback returns an error, returned geometry will be NULL. M values, if present, are not modified by this function.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - a copy of the input geometry with transformed coordinates. Caller must free with GEOSGeom_destroy().  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry |
+| callback | [<code>GEOSTransformXYZCallback</code>](/typedefs-enums/typedefs-enums.html#GEOSTransformXYZCallback) | a function to be executed for each coordinate in the geometry. The callback takes 4 parameters: x, y and z coordinate values to be updated and a void userdata pointer. |
+| userdata | [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) | an optional pointer to pe passed to 'callback' as an argument |
+
+
+---
+<a name="exp_module_geos--geos.GEOSGeom_transformXYZ_r"></a>
+
+## geos.GEOSGeom\_transformXYZ\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
+Apply XYZ coordinate transform callback to all coordinates in a copy of input geometry. If the callback returns an error, returned geometry will be NULL. M values, if present, are not modified by this function.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - a copy of the input geometry with transformed coordinates. Caller must free with GEOSGeom_destroy().  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Input geometry |
+| callback | [<code>GEOSTransformXYZCallback</code>](/typedefs-enums/typedefs-enums.html#GEOSTransformXYZCallback) | a function to be executed for each coordinate in the geometry. The callback takes 4 parameters: x, y and z coordinate values to be updated and a void userdata pointer. |
 | userdata | [<code>Pointer</code>](/typedefs-enums/typedefs-enums.html#Pointer) | an optional pointer to pe passed to 'callback' as an argument |
 
 

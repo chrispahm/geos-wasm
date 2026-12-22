@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0](https://github.com/chrispahm/geos-wasm/compare/v3.1.1...v3.2.0) - 2026-12-22
+
+### Added
+
+- Complete bindings for the GEOS 3.14 and 3.15 C API, including coverage cleaning and edges, clustering, grid subdivision and intersection fractions, curve conversion, XYZ/M coordinates, Hausdorff witness points, minimum spanning trees, and geometry splitting (#46)
+- Standalone lifecycle bindings for curve conversion parameter objects
+- Functional tests for all newly added GEOS APIs
+- Emscripten heap views required by current Emscripten releases
+
+### Changed
+
+- Switched to [GEOS 3.15.1](https://github.com/libgeos/geos/releases/tag/3.15.1)
+- Link the WASM module with `em++` so the C++ runtime is included by current Emscripten releases
+- Updated geometry output expectations and tolerance handling for GEOS 3.15
+
+### Fixed
+
+- Restored complete reentrant signatures when Doxygen omits unnamed parameters
+- Added TypeScript mappings for float and `size_t` pointers
+
 ## [3.1.1](https://github.com/chrispahm/geos-wasm/compare/v3.1.1...v3.0.2) - 2024-12-08
 
 ### Fixed

@@ -56,6 +56,14 @@ Parameter object for buffering.
 **Kind**: global typedef  
 
 ---
+<a name="GEOSClusterInfo"></a>
+
+## GEOSClusterInfo : <code>number</code>
+Object containing information about cluster of geometries.
+
+**Kind**: global typedef  
+
+---
 <a name="GEOSContextHandle_t"></a>
 
 ## GEOSContextHandle\_t : <code>number</code>
@@ -64,10 +72,35 @@ Type returned by GEOS_init_r(), for use with the functions ending in _r (the ree
 **Kind**: global typedef  
 
 ---
+<a name="GEOSContextInterruptCallback"></a>
+
+## GEOSContextInterruptCallback : <code>function</code>
+Callback function for use in interruption. The callback will be invoked at each possible interruption point and can be used to request interruption by returning a non-zero value.
+This callback is displayed as a global member.
+
+**Kind**: global typedef  
+
+---
 <a name="GEOSCoordSequence"></a>
 
 ## GEOSCoordSequence : <code>number</code>
 Coordinate sequence type representing fixed-size lists of coordinates. Contains the list of vertices defining the location of a GEOSGeometry.
+
+**Kind**: global typedef  
+
+---
+<a name="GEOSCoverageCleanParams"></a>
+
+## GEOSCoverageCleanParams : <code>number</code>
+Parameter object for coverage cleaning options.
+
+**Kind**: global typedef  
+
+---
+<a name="GEOSCurveToLineParams"></a>
+
+## GEOSCurveToLineParams : <code>number</code>
+Parameter object for curve-to-line conversion
 
 **Kind**: global typedef  
 
@@ -109,8 +142,16 @@ The generic type for a geometry. A geometry can be a Point, LineString, Polygon,
 <a name="GEOSInterruptCallback"></a>
 
 ## GEOSInterruptCallback : <code>function</code>
-Callback function for use in interruption. The callback will be invoked before checking for interruption, so can be used to request it.
+Callback function for use in interruption. The callback will be invoked at each possible interruption point and can be used to request interruption.
 This callback is displayed as a global member.
+
+**Kind**: global typedef  
+
+---
+<a name="GEOSLineToCurveParams"></a>
+
+## GEOSLineToCurveParams : <code>number</code>
+Parameter object for line-to-curve conversion
 
 **Kind**: global typedef  
 
@@ -149,6 +190,15 @@ Prepared geometry type.
 **Kind**: global typedef  
 
 ---
+<a name="GEOSProgressCallback"></a>
+
+## GEOSProgressCallback : <code>function</code>
+A GEOS progress callback function.
+This callback is displayed as a global member.
+
+**Kind**: global typedef  
+
+---
 <a name="GEOSQueryCallback"></a>
 
 ## GEOSQueryCallback : <code>function</code>
@@ -170,6 +220,16 @@ STRTree index.
 
 ## GEOSTransformXYCallback ⇒ <code>number</code>
 Callback function for use in GEOSGeom_transformXY. Allows custom function to be applied to x and y values for each coordinate in a geometry. Z and M values are unchanged by this function. Extra data for the calculation can be passed via the userdata.
+This callback is displayed as a global member.
+
+**Kind**: global typedef  
+**Returns**: <code>number</code> - 1 if calculation succeeded, 0 on failure  
+
+---
+<a name="GEOSTransformXYZCallback"></a>
+
+## GEOSTransformXYZCallback ⇒ <code>number</code>
+Callback function for use in GEOSGeom_transformXYZ. Allows custom function to be applied to x, y and z values for each coordinate in a geometry. M values are unchanged by this function. Extra data for the calculation can be passed via the userdata.
 This callback is displayed as a global member.
 
 **Kind**: global typedef  
@@ -223,9 +283,9 @@ Cap styles control the ends of buffered lines.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOSBUF_CAP_ROUND | <code>number</code> | <code>0</code> | End is rounded, with end point of original line in the centre of the round cap. |
-| GEOSBUF_CAP_FLAT | <code>number</code> | <code>1</code> | End is flat, with end point of original line at the end of the buffer |
-| GEOSBUF_CAP_SQUARE | <code>number</code> | <code>2</code> | End is flat, with end point of original line in the middle of a square enclosing that point |
+| GEOSBUF_CAP_ROUND | <code>number</code> | <code>1</code> | End is rounded, with end point of original line in the centre of the round cap. |
+| GEOSBUF_CAP_FLAT | <code>number</code> | <code>2</code> | End is flat, with end point of original line at the end of the buffer |
+| GEOSBUF_CAP_SQUARE | <code>number</code> | <code>3</code> | End is flat, with end point of original line in the middle of a square enclosing that point |
 
 
 ---
@@ -241,9 +301,9 @@ Join styles control the buffer shape at bends in a line.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOSBUF_JOIN_ROUND | <code>number</code> | <code>0</code> | Join is rounded, essentially each line is terminated in a round cap. Form round corner. |
-| GEOSBUF_JOIN_MITRE | <code>number</code> | <code>1</code> | Join is flat, with line between buffer edges, through the join point. Forms flat corner. |
-| GEOSBUF_JOIN_BEVEL | <code>number</code> | <code>2</code> | Join is the point at which the two buffer edges intersect. Forms sharp corner. |
+| GEOSBUF_JOIN_ROUND | <code>number</code> | <code>1</code> | Join is rounded, essentially each line is terminated in a round cap. Form round corner. |
+| GEOSBUF_JOIN_MITRE | <code>number</code> | <code>2</code> | Join is flat, with line between buffer edges, through the join point. Forms flat corner. |
+| GEOSBUF_JOIN_BEVEL | <code>number</code> | <code>3</code> | Join is the point at which the two buffer edges intersect. Forms sharp corner. |
 
 
 ---
@@ -291,6 +351,25 @@ Algorithm to use when repairing invalid geometries.
 
 
 ---
+<a name="exp_module_geos--geos.GEOSOverlapMerge"></a>
+
+## geos.GEOSOverlapMerge : <code>enum</code> ⏏
+Overlap repair strategies.
+
+**Kind**: global enum of [<code>geos</code>](#module_geos)  
+**Read only**: true  
+**See**: GEOSCoverageCleanParams_setOverlapMergeStrategy  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| GEOS_MERGE_LONGEST_BORDER | <code>number</code> | <code>0</code> | Merge strategy that chooses polygon with longest common border |
+| GEOS_MERGE_MAX_AREA | <code>number</code> | <code>1</code> | Merge strategy that chooses polygon with maximum area |
+| GEOS_MERGE_MIN_AREA | <code>number</code> | <code>2</code> | Merge strategy that chooses polygon with minimum area |
+| GEOS_MERGE_MIN_INDEX | <code>number</code> | <code>3</code> | Merge strategy that chooses polygon with smallest input index |
+
+
+---
 <a name="exp_module_geos--geos.GEOSPolygonHullParameterModes"></a>
 
 ## geos.GEOSPolygonHullParameterModes : <code>enum</code> ⏏
@@ -302,8 +381,8 @@ Controls the behavior of the GEOSPolygonHullSimplify parameter.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOSHULL_PARAM_VERTEX_RATIO | <code>number</code> | <code>0</code> | Fraction of input vertices retained |
-| GEOSHULL_PARAM_AREA_RATIO | <code>number</code> | <code>1</code> | Ratio of simplified hull area to input area |
+| GEOSHULL_PARAM_VERTEX_RATIO | <code>number</code> | <code>1</code> | Fraction of input vertices retained |
+| GEOSHULL_PARAM_AREA_RATIO | <code>number</code> | <code>2</code> | Ratio of simplified hull area to input area |
 
 
 ---
@@ -335,7 +414,7 @@ Controls the behavior of the result of GEOSRelate when returning DE9IM results f
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOSRELATE_BNR_MOD2 | <code>number</code> | <code>0</code> | See geos::algorithm::BoundaryNodeRule::getBoundaryRuleMod2() |
+| GEOSRELATE_BNR_MOD2 | <code>number</code> | <code>1</code> | See geos::algorithm::BoundaryNodeRule::getBoundaryRuleMod2() |
 | GEOSRELATE_BNR_OGC | <code>number</code> | <code>1</code> | Same as GEOSRELATE_BNR_MOD2 |
 | GEOSRELATE_BNR_ENDPOINT | <code>number</code> | <code>2</code> | See geos::algorithm::BoundaryNodeRule::getBoundaryEndPoint() |
 | GEOSRELATE_BNR_MULTIVALENT_ENDPOINT | <code>number</code> | <code>3</code> | See geos::algorithm::BoundaryNodeRule::getBoundaryMultivalentEndPoint() |
@@ -354,7 +433,7 @@ Change behaviour of validity testing in GEOSisValidDetail
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOSVALID_ALLOW_SELFTOUCHING_RING_FORMING_HOLE | <code>number</code> | <code>0</code> | Allow self-touching rings to form a hole in a polygon. |
+| GEOSVALID_ALLOW_SELFTOUCHING_RING_FORMING_HOLE | <code>number</code> | <code>1</code> | Allow self-touching rings to form a hole in a polygon. |
 
 
 ---
@@ -369,8 +448,8 @@ Change behaviour of GEOSVoronoiDiagram
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOS_VORONOI_ONLY_EDGES | <code>number</code> | <code>0</code> | Return only edges of the Voronoi cells, as a MultiLineString |
-| GEOS_VORONOI_PRESERVE_ORDER | <code>number</code> | <code>1</code> | Preserve order of inputs, such that the nth cell in the result corresponds to the nth vertex in the input. If this cannot be done, such as for inputs that contain repeated points, GEOSVoronoiDiagram will return NULL. |
+| GEOS_VORONOI_ONLY_EDGES | <code>number</code> | <code>1</code> | Return only edges of the Voronoi cells, as a MultiLineString |
+| GEOS_VORONOI_PRESERVE_ORDER | <code>number</code> | <code>2</code> | Preserve order of inputs, such that the nth cell in the result corresponds to the nth vertex in the input. If this cannot be done, such as for inputs that contain repeated points, GEOSVoronoiDiagram will return NULL. |
 
 
 ---
@@ -403,8 +482,8 @@ Well-known binary flavors to use when writing to WKB. ISO flavour is more standa
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| GEOS_WKB_EXTENDED | <code>number</code> | <code>0</code> | Extended |
-| GEOS_WKB_ISO | <code>number</code> | <code>1</code> | ISO |
+| GEOS_WKB_EXTENDED | <code>number</code> | <code>1</code> | Extended |
+| GEOS_WKB_ISO | <code>number</code> | <code>2</code> | ISO |
 
 
 ---

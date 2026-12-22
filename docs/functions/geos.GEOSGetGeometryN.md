@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSGetGeometryN"></a>
 
-## geos.GEOSGetGeometryN ⇒ <code>number</code> ⏏
+## geos.GEOSGetGeometryN ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the specified sub-geometry of a collection. For a simple geometry, returns a pointer to the input. Returned object is a pointer to internal storage: it must NOT be destroyed directly.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - A const GEOSGeometry, do not free! It will be freed when the parent is freed. Returns NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A const GEOSGeometry, do not free! It will be freed when the parent is freed. Returns NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ Returns the specified sub-geometry of a collection. For a simple geometry, retur
 ---
 <a name="exp_module_geos--geos.GEOSGetGeometryN_r"></a>
 
-## geos.GEOSGetGeometryN\_r ⇒ <code>number</code> ⏏
+## geos.GEOSGetGeometryN\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Returns the specified sub-geometry of a collection. For a simple geometry, returns a pointer to the input. Returned object is a pointer to internal storage: it must NOT be destroyed directly.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - A const GEOSGeometry, do not free! It will be freed when the parent is freed. Returns NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A const GEOSGeometry, do not free! It will be freed when the parent is freed. Returns NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |

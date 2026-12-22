@@ -1,7 +1,7 @@
 {
   "name": "geos-wasm",
-  "version": "3.1.1",
-  "GEOS_VERSION": "3.13.0",
+  "version": "3.2.0",
+  "GEOS_VERSION": "3.15.1",
   "description": "A WebAssembly build of GEOS",
   "type": "module",
   "main": "./build/package/geos.esm.js",

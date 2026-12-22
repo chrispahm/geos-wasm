@@ -16,10 +16,10 @@ Returns the union of two geometries A and B: the set of points that fall in A or
 <a name="exp_module_geos--geos.GEOSUnionCascaded"></a>
 
 ## ~~geos.GEOSUnionCascaded ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***in 3.3.0: use GEOSUnaryUnion() instead***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -30,10 +30,10 @@ Returns the union of two geometries A and B: the set of points that fall in A or
 <a name="exp_module_geos--geos.GEOSUnionCascaded_r"></a>
 
 ## ~~geos.GEOSUnionCascaded\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏~~
-***Deprecated***
+***in 3.3.0: use GEOSUnaryUnion_r() instead***
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -69,8 +69,8 @@ Returns the union of two geometries A and B: the set of points that fall in A or
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g1 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | one of the geometries |
-| g2 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | the other geometry |
+| ga | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | one of the geometries |
+| gb | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | the other geometry |
 | gridSize | <code>number</code> | the cell size of the precision grid |
 
 
@@ -86,8 +86,8 @@ Returns the union of two geometries A and B: the set of points that fall in A or
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| g1 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | geometry A |
-| g2 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | geometry B |
+| ga | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | geometry A |
+| gb | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | geometry B |
 
 
 ---

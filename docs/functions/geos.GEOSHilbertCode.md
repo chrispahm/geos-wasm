@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSHilbertCode"></a>
 
 ## geos.GEOSHilbertCode ⇒ <code>number</code> ⏏
-Calculate the Hilbert code of the centroid of a geometry relative to an extent. This allows sorting geometries in a deterministic way, such that similar Hilbert codes are likely to be near each other in two-dimensional space. The caller must ensure that the geometry is contained within the extent.
+Calculate the Hilbert code of the center of a geometry's bounding box relative to a larger extent. This allows sorting geometries in a deterministic way, such that similar Hilbert codes are likely to be near each other in two-dimensional space. The caller must ensure that the geometry is contained within the extent.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception.  
@@ -18,7 +18,7 @@ Calculate the Hilbert code of the centroid of a geometry relative to an extent. 
 <a name="exp_module_geos--geos.GEOSHilbertCode_r"></a>
 
 ## geos.GEOSHilbertCode\_r ⇒ <code>number</code> ⏏
-Calculate the Hilbert code of the centroid of a geometry relative to an extent. This allows sorting geometries in a deterministic way, such that similar Hilbert codes are likely to be near each other in two-dimensional space. The caller must ensure that the geometry is contained within the extent.
+Calculate the Hilbert code of the center of a geometry's bounding box relative to a larger extent. This allows sorting geometries in a deterministic way, such that similar Hilbert codes are likely to be near each other in two-dimensional space. The caller must ensure that the geometry is contained within the extent.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: <code>number</code> - 1 on success, 0 on exception.  

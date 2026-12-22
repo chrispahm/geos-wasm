@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSBuffer"></a>
 
 ## geos.GEOSBuffer ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Buffer a geometry.
+Buffer a geometry. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A GEOSGeometry of the buffered result. NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -248,7 +248,7 @@ Generates a buffer using the special parameters in the GEOSBufferParams
 <a name="exp_module_geos--geos.GEOSBufferWithStyle"></a>
 
 ## geos.GEOSBufferWithStyle ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Generate a buffer using the provided style parameters.
+Generate a buffer using the provided style parameters. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The buffered geometry, or NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -267,7 +267,7 @@ Generate a buffer using the provided style parameters.
 <a name="exp_module_geos--geos.GEOSBufferWithStyle_r"></a>
 
 ## geos.GEOSBufferWithStyle\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Generate a buffer using the provided style parameters.
+Generate a buffer using the provided style parameters. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The buffered geometry, or NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -287,7 +287,7 @@ Generate a buffer using the provided style parameters.
 <a name="exp_module_geos--geos.GEOSBuffer_r"></a>
 
 ## geos.GEOSBuffer\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Buffer a geometry.
+Buffer a geometry. The coordinates of the constructed geometry will not have Z or M values.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A GEOSGeometry of the buffered result. NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  

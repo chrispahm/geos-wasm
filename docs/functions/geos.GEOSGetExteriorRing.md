@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSGetExteriorRing"></a>
 
-## geos.GEOSGetExteriorRing ⇒ <code>number</code> ⏏
+## geos.GEOSGetExteriorRing ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Get the external ring of a Polygon.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -14,11 +14,11 @@ Get the external ring of a Polygon.
 ---
 <a name="exp_module_geos--geos.GEOSGetExteriorRing_r"></a>
 
-## geos.GEOSGetExteriorRing\_r ⇒ <code>number</code> ⏏
+## geos.GEOSGetExteriorRing\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 Get the external ring of a Polygon.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - LinearRing geometry. Owned by parent geometry, do not free. NULL on exception.  
 
 | Param | Type | Description |
 | --- | --- | --- |

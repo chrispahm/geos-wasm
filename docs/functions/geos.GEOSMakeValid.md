@@ -82,7 +82,7 @@ When this parameter is nn-zero, the GEOS_MAKE_VALID_STRUCTURE method will keep c
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | p | [<code>GEOSMakeValidParams</code>](/typedefs-enums/typedefs-enums.html#GEOSMakeValidParams) | - |
-| style | <code>number</code> | - |
+| keepCollapsed | <code>number</code> | - |
 
 
 ---

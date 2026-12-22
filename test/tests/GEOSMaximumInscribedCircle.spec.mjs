@@ -21,7 +21,7 @@ test('GEOSMaximumInscribedCircle', async (t) => {
   geos.Module._free(wktPtr)
 
   // Set a tolerance distance
-  const tolerance = 0.0
+  const tolerance = 1e-12
 
   // Call GEOSMaximumInscribedCircle function
   const resultPtr = geos.GEOSMaximumInscribedCircle(geomPtr, tolerance)
@@ -44,7 +44,7 @@ test('GEOSMaximumInscribedCircle', async (t) => {
   // Check if the result is valid
   t.equal(resultWkt, 'LINESTRING (2.93 7.07, 0 7.07)', 'GEOSMaximumInscribedCircle returns a valid pointer')
   t.equal(centerWkt, 'POINT (2.93 7.07)', 'GEOSMaximumInscribedCircle returns correct center')
-  t.equal(radius, 2.928932188134524, 'GEOSMaximumInscribedCircle returns correct radius')
+  t.ok(Math.abs(radius - 2.928932188134524) < 1e-12, 'GEOSMaximumInscribedCircle returns correct radius')
   // Free all memory by destroying the reader and writer
   geos.GEOSWKTReader_destroy(reader)
   geos.GEOSWKTWriter_destroy(writer)

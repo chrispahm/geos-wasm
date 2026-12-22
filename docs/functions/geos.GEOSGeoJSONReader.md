@@ -60,7 +60,7 @@ Use a reader to parse a GeoJSON string. A single geometry or Feature is parsed a
 
 ## geos.GEOSGeoJSONReader\_readGeometry\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry*  
+**Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - GEOSGeometry  
 
 | Param | Type | Description |
 | --- | --- | --- |

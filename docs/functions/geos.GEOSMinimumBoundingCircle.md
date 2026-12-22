@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSMinimumBoundingCircle"></a>
 
 ## geos.GEOSMinimumBoundingCircle ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns a geometry which represents the "minimum bounding circle", the smallest circle that contains the input.
+Returns a 2D geometry which represents the "minimum bounding circle", the smallest circle that contains the input.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The circle geometry or NULL on exception Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -17,7 +17,7 @@ Returns a geometry which represents the "minimum bounding circle", the smallest 
 <a name="exp_module_geos--geos.GEOSMinimumBoundingCircle_r"></a>
 
 ## geos.GEOSMinimumBoundingCircle\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns a geometry which represents the "minimum bounding circle", the smallest circle that contains the input.
+Returns a 2D geometry which represents the "minimum bounding circle", the smallest circle that contains the input.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - The circle geometry or NULL on exception Caller is responsible for freeing with GEOSGeom_destroy().  

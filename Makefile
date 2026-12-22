@@ -23,6 +23,7 @@ EMCC_CFLAGS = $(TYPE_FLAGS) -fexceptions
 EMMAKE ?= EMCC_CFLAGS="$(EMCC_CFLAGS)" emmake
 EMCMAKE ?= emcmake
 EMCC ?= CFLAGS="$(EMCC_CFLAGS)" emcc
+EMXX ?= CXXFLAGS="$(EMCC_CFLAGS)" em++
 EMCONFIGURE ?= CXXFLAGS="$(EMCC_CFLAGS)" CFLAGS="$(EMCC_CFLAGS)" emconfigure
 
 GEOS_EMCC_FLAGS :=
@@ -52,6 +53,12 @@ GEOS_EMCC_FLAGS += -s EXPORTED_RUNTIME_METHODS="[\
   'getValue',\
   'ccall',\
   'cwrap',\
+  'HEAP8',\
+  'HEAPU8',\
+  'HEAP32',\
+  'HEAPU32',\
+  'HEAPF32',\
+  'HEAPF64',\
   'UTF8ToString',\
   'stringToUTF8'\
 ]"
@@ -67,7 +74,7 @@ geos: $(ROOT_DIR)/lib/libgeos.a
 $(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a
 	mkdir -p $(DIST_DIR); \
 	cd $(DIST_DIR); \
-	EMCC_CORES=4 $(EMCC) $(ROOT_DIR)/lib/libgeos.a $(ROOT_DIR)/lib/libgeos_c.a \
+	EMCC_CORES=4 $(EMXX) $(ROOT_DIR)/lib/libgeos.a $(ROOT_DIR)/lib/libgeos_c.a \
 		-o $@ $(GEOS_EMCC_FLAGS);
 
 $(ROOT_DIR)/lib/libgeos.a: $(GEOS_SRC)/build/Makefile

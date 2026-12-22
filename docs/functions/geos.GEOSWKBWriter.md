@@ -283,11 +283,11 @@ Set the output dimensionality of the writer. Either 2, 3, or 4 dimensions. Defau
 ---
 <a name="exp_module_geos--geos.GEOSWKBWriter_write"></a>
 
-## geos.GEOSWKBWriter\_write ⇒ <code>number</code> ⏏
+## geos.GEOSWKBWriter\_write ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏
 Write out the WKB representation of a geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - The WKB representation. Caller must free with GEOSFree()  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - The WKB representation. Caller must free with GEOSFree()  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -299,11 +299,11 @@ Write out the WKB representation of a geometry.
 ---
 <a name="exp_module_geos--geos.GEOSWKBWriter_writeHEX"></a>
 
-## geos.GEOSWKBWriter\_writeHEX ⇒ <code>number</code> ⏏
+## geos.GEOSWKBWriter\_writeHEX ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏
 Write out the hex WKB representation of a geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - The HEX WKB representation. Caller must free with GEOSFree()  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - The HEX WKB representation. Caller must free with GEOSFree()  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -315,11 +315,11 @@ Write out the hex WKB representation of a geometry.
 ---
 <a name="exp_module_geos--geos.GEOSWKBWriter_writeHEX_r"></a>
 
-## geos.GEOSWKBWriter\_writeHEX\_r ⇒ <code>number</code> ⏏
+## geos.GEOSWKBWriter\_writeHEX\_r ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏
 Write out the hex WKB representation of a geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - The HEX WKB representation. Caller must free with GEOSFree()  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - The HEX WKB representation. Caller must free with GEOSFree()  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -332,11 +332,11 @@ Write out the hex WKB representation of a geometry.
 ---
 <a name="exp_module_geos--geos.GEOSWKBWriter_write_r"></a>
 
-## geos.GEOSWKBWriter\_write\_r ⇒ <code>number</code> ⏏
+## geos.GEOSWKBWriter\_write\_r ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏
 Write out the WKB representation of a geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - The WKB representation. Caller must free with GEOSFree()  
+**Returns**: [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) - The WKB representation. Caller must free with GEOSFree()  
 
 | Param | Type | Description |
 | --- | --- | --- |

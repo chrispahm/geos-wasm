@@ -1,10 +1,10 @@
 <a name="exp_module_geos--geos.GEOSPrepare"></a>
 
-## geos.GEOSPrepare ⇒ <code>number</code> ⏏
+## geos.GEOSPrepare ⇒ [<code>GEOSPreparedGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSPreparedGeometry) ⏏
 Create a Prepared Geometry. The caller retains ownership of the base geometry, and after processing is complete, must free both the prepared and the base geometry. (Ideally, destroy the prepared geometry first, as it has an internal reference to the base geometry.)
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - A prepared geometry. Caller is responsible for freeing with GEOSPreparedGeom_destroy()  
+**Returns**: [<code>GEOSPreparedGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSPreparedGeometry) - A prepared geometry. Caller is responsible for freeing with GEOSPreparedGeom_destroy()  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -14,11 +14,11 @@ Create a Prepared Geometry. The caller retains ownership of the base geometry, a
 ---
 <a name="exp_module_geos--geos.GEOSPrepare_r"></a>
 
-## geos.GEOSPrepare\_r ⇒ <code>number</code> ⏏
+## geos.GEOSPrepare\_r ⇒ [<code>GEOSPreparedGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSPreparedGeometry) ⏏
 Create a Prepared Geometry. The caller retains ownership of the base geometry, and after processing is complete, must free both the prepared and the base geometry. (Ideally, destroy the prepared geometry first, as it has an internal reference to the base geometry.)
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
-**Returns**: <code>number</code> - A prepared geometry. Caller is responsible for freeing with GEOSPreparedGeom_destroy()  
+**Returns**: [<code>GEOSPreparedGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSPreparedGeometry) - A prepared geometry. Caller is responsible for freeing with GEOSPreparedGeom_destroy()  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -511,7 +511,7 @@ Use a GEOSPreparedGeometry do a high-performance calculation of the DE9IM relati
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | pg1 | [<code>GEOSPreparedGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSPreparedGeometry) | The prepared geometry |
 | g2 | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | The geometry to test |
-| im | [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) | The DE9IM pattern to test |
+| imPattern | [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) | The DE9IM pattern to test |
 
 
 ---

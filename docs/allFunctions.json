@@ -24,6 +24,30 @@
     "link": "/functions/geos.GEOSClipByRect.md"
   },
   {
+    "text": "GEOSClusterDBSCAN",
+    "link": "/functions/geos.GEOSClusterDBSCAN.md"
+  },
+  {
+    "text": "GEOSClusterEnvelopeDistance",
+    "link": "/functions/geos.GEOSClusterEnvelopeDistance.md"
+  },
+  {
+    "text": "GEOSClusterEnvelopeIntersects",
+    "link": "/functions/geos.GEOSClusterEnvelopeIntersects.md"
+  },
+  {
+    "text": "GEOSClusterGeometryDistance",
+    "link": "/functions/geos.GEOSClusterGeometryDistance.md"
+  },
+  {
+    "text": "GEOSClusterGeometryIntersects",
+    "link": "/functions/geos.GEOSClusterGeometryIntersects.md"
+  },
+  {
+    "text": "GEOSClusterInfo",
+    "link": "/functions/geos.GEOSClusterInfo.md"
+  },
+  {
     "text": "GEOSConcaveHull",
     "link": "/functions/geos.GEOSConcaveHull.md"
   },
@@ -48,6 +72,14 @@
     "link": "/functions/geos.GEOSCoordSeq.md"
   },
   {
+    "text": "GEOSCoverageClean",
+    "link": "/functions/geos.GEOSCoverageClean.md"
+  },
+  {
+    "text": "GEOSCoverageEdges",
+    "link": "/functions/geos.GEOSCoverageEdges.md"
+  },
+  {
     "text": "GEOSCoverageIsValid",
     "link": "/functions/geos.GEOSCoverageIsValid.md"
   },
@@ -70,6 +102,10 @@
   {
     "text": "GEOSCrosses",
     "link": "/functions/geos.GEOSCrosses.md"
+  },
+  {
+    "text": "GEOSCurveToLine",
+    "link": "/functions/geos.GEOSCurveToLine.md"
   },
   {
     "text": "GEOSDelaunayTriangulation",
@@ -124,6 +160,10 @@
     "link": "/functions/geos.GEOSGetCentroid.md"
   },
   {
+    "text": "GEOSGetCurveN",
+    "link": "/functions/geos.GEOSGetCurveN.md"
+  },
+  {
     "text": "GEOSGetExteriorRing",
     "link": "/functions/geos.GEOSGetExteriorRing.md"
   },
@@ -140,6 +180,10 @@
     "link": "/functions/geos.GEOSGetNumCoordinates.md"
   },
   {
+    "text": "GEOSGetNumCurves",
+    "link": "/functions/geos.GEOSGetNumCurves.md"
+  },
+  {
     "text": "GEOSGetNumGeometries",
     "link": "/functions/geos.GEOSGetNumGeometries.md"
   },
@@ -150,6 +194,10 @@
   {
     "text": "GEOSGetSRID",
     "link": "/functions/geos.GEOSGetSRID.md"
+  },
+  {
+    "text": "GEOSGridIntersectionFractions",
+    "link": "/functions/geos.GEOSGridIntersectionFractions.md"
   },
   {
     "text": "GEOSHasM",
@@ -196,6 +244,10 @@
     "link": "/functions/geos.GEOSLineSubstring.md"
   },
   {
+    "text": "GEOSLineToCurve",
+    "link": "/functions/geos.GEOSLineToCurve.md"
+  },
+  {
     "text": "GEOSMakeValid",
     "link": "/functions/geos.GEOSMakeValid.md"
   },
@@ -214,6 +266,10 @@
   {
     "text": "GEOSMinimumRotatedRectangle",
     "link": "/functions/geos.GEOSMinimumRotatedRectangle.md"
+  },
+  {
+    "text": "GEOSMinimumSpanningTree",
+    "link": "/functions/geos.GEOSMinimumSpanningTree.md"
   },
   {
     "text": "GEOSMinimumWidth",
@@ -306,6 +362,14 @@
   {
     "text": "GEOSSnap",
     "link": "/functions/geos.GEOSSnap.md"
+  },
+  {
+    "text": "GEOSSplit",
+    "link": "/functions/geos.GEOSSplit.md"
+  },
+  {
+    "text": "GEOSSubdivideByGrid",
+    "link": "/functions/geos.GEOSSubdivideByGrid.md"
   },
   {
     "text": "GEOSSymDifference",

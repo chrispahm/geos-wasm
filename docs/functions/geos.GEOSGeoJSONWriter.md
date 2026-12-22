@@ -41,6 +41,66 @@ Free the memory associated with a GEOSGeoJSONWriter.
 
 
 ---
+<a name="exp_module_geos--geos.GEOSGeoJSONWriter_getOutputDimension"></a>
+
+## geos.GEOSGeoJSONWriter\_getOutputDimension ⇒ <code>number</code> ⏏
+Reads the current output dimension from a GEOSGeoJSONWriter.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - The current dimension.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| writer | [<code>GEOSGeoJSONWriter</code>](/typedefs-enums/typedefs-enums.html#GEOSGeoJSONWriter) | A GEOSGeoJSONWriter. |
+
+
+---
+<a name="exp_module_geos--geos.GEOSGeoJSONWriter_getOutputDimension_r"></a>
+
+## geos.GEOSGeoJSONWriter\_getOutputDimension\_r ⇒ <code>number</code> ⏏
+Reads the current output dimension from a GEOSGeoJSONWriter.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - The current dimension.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| writer | [<code>GEOSGeoJSONWriter</code>](/typedefs-enums/typedefs-enums.html#GEOSGeoJSONWriter) | A GEOSGeoJSONWriter. |
+
+
+---
+<a name="exp_module_geos--geos.GEOSGeoJSONWriter_setOutputDimension"></a>
+
+## geos.GEOSGeoJSONWriter\_setOutputDimension ⇒ <code>null</code> ⏏
+Set the output dimensionality of the writer. Either 2 or 3 dimensions.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>null</code> - void  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| writer | [<code>GEOSGeoJSONWriter</code>](/typedefs-enums/typedefs-enums.html#GEOSGeoJSONWriter) | A GEOSGeoJSONWriter. |
+| dim | <code>number</code> | The dimensionality desired. |
+
+
+---
+<a name="exp_module_geos--geos.GEOSGeoJSONWriter_setOutputDimension_r"></a>
+
+## geos.GEOSGeoJSONWriter\_setOutputDimension\_r ⇒ <code>null</code> ⏏
+Set the output dimensionality of the writer. Either 2 or 3 dimensions.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>null</code> - void  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| writer | [<code>GEOSGeoJSONWriter</code>](/typedefs-enums/typedefs-enums.html#GEOSGeoJSONWriter) | A GEOSGeoJSONWriter. |
+| dim | <code>number</code> | The dimensionality desired. |
+
+
+---
 <a name="exp_module_geos--geos.GEOSGeoJSONWriter_writeGeometry"></a>
 
 ## geos.GEOSGeoJSONWriter\_writeGeometry ⇒ [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) ⏏

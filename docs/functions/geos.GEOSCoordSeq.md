@@ -186,6 +186,39 @@ Create a coordinate sequence.
 
 
 ---
+<a name="exp_module_geos--geos.GEOSCoordSeq_createWithDimensions"></a>
+
+## geos.GEOSCoordSeq\_createWithDimensions ⇒ [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) ⏏
+Create a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) - the sequence or NULL on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| size | <code>number</code> | number of coordinates in the sequence |
+| hasZ | <code>number</code> | whether the sequence should store Z values |
+| hasM | <code>number</code> | whether the sequence should store M values |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_createWithDimensions_r"></a>
+
+## geos.GEOSCoordSeq\_createWithDimensions\_r ⇒ [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) ⏏
+Create a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) - the sequence or NULL on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| size | <code>number</code> | number of coordinates in the sequence |
+| hasZ | <code>number</code> | whether the sequence should store Z values |
+| hasM | <code>number</code> | whether the sequence should store M values |
+
+
+---
 <a name="exp_module_geos--geos.GEOSCoordSeq_create_r"></a>
 
 ## geos.GEOSCoordSeq\_create\_r ⇒ [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) ⏏
@@ -259,6 +292,39 @@ Get dimension info from a coordinate sequence.
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
 | dims | [<code>NumberPointer</code>](/typedefs-enums/typedefs-enums.html#NumberPointer) | pointer where dimension value will be placed |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_getM"></a>
+
+## geos.GEOSCoordSeq\_getM ⇒ <code>number</code> ⏏
+Read M ordinate values from a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 0 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
+| idx | <code>number</code> | the index of the coordinate to alter, zero based |
+| val | [<code>NumberPointer</code>](/typedefs-enums/typedefs-enums.html#NumberPointer) | pointer where ordinate value will be placed |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_getM_r"></a>
+
+## geos.GEOSCoordSeq\_getM\_r ⇒ <code>number</code> ⏏
+Read M ordinate values from a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 0 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
+| idx | <code>number</code> | the index of the coordinate to alter, zero based |
+| val | [<code>NumberPointer</code>](/typedefs-enums/typedefs-enums.html#NumberPointer) | pointer where ordinate value will be placed |
 
 
 ---
@@ -499,6 +565,64 @@ Read Z ordinate values from a coordinate sequence.
 
 
 ---
+<a name="exp_module_geos--geos.GEOSCoordSeq_hasM"></a>
+
+## geos.GEOSCoordSeq\_hasM ⇒ <code>number</code> ⏏
+Tests whether the input coordinate sequence has M coordinates.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 1 on true, 0 on false, 2 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence to test |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_hasM_r"></a>
+
+## geos.GEOSCoordSeq\_hasM\_r ⇒ <code>number</code> ⏏
+Tests whether the input coordinate sequence has M coordinates.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 1 on true, 0 on false, 2 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence to test |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_hasZ"></a>
+
+## geos.GEOSCoordSeq\_hasZ ⇒ <code>number</code> ⏏
+Tests whether the input coordinate sequence has Z coordinates.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 1 on true, 0 on false, 2 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence to test |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_hasZ_r"></a>
+
+## geos.GEOSCoordSeq\_hasZ\_r ⇒ <code>number</code> ⏏
+Tests whether the input coordinate sequence has Z coordinates.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 1 on true, 0 on false, 2 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence to test |
+
+
+---
 <a name="exp_module_geos--geos.GEOSCoordSeq_isCCW"></a>
 
 ## geos.GEOSCoordSeq\_isCCW ⇒ <code>number</code> ⏏
@@ -527,6 +651,39 @@ Check orientation of a coordinate sequence. Closure of the sequence is assumed. 
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
 | is_ccw | [<code>StringPointer</code>](/typedefs-enums/typedefs-enums.html#StringPointer) | pointer for ccw value, 1 if counter-clockwise orientation, 0 otherwise |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_setM"></a>
+
+## geos.GEOSCoordSeq\_setM ⇒ <code>number</code> ⏏
+Set M ordinate values in a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 0 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
+| idx | <code>number</code> | the index of the coordinate to alter, zero based |
+| val | <code>number</code> | the value to set the ordinate to |
+
+
+---
+<a name="exp_module_geos--geos.GEOSCoordSeq_setM_r"></a>
+
+## geos.GEOSCoordSeq\_setM\_r ⇒ <code>number</code> ⏏
+Set M ordinate values in a coordinate sequence.
+
+**Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
+**Returns**: <code>number</code> - 0 on exception  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
+| s | [<code>GEOSCoordSequence</code>](/typedefs-enums/typedefs-enums.html#GEOSCoordSequence) | the coordinate sequence |
+| idx | <code>number</code> | the index of the coordinate to alter, zero based |
+| val | <code>number</code> | the value to set the ordinate to |
 
 
 ---

@@ -27,7 +27,7 @@ Computes the line which is the section of the input LineString starting and endi
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | The input LineString |
 | start_fraction | <code>number</code> | start fraction (0-1) along the length of g |
-| end_fdraction | <code>number</code> | end fraction (0-1) along the length of g |
+| end_fraction | <code>number</code> | end fraction (0-1) along the length of g |
 
 
 ---

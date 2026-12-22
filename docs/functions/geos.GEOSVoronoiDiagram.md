@@ -1,7 +1,7 @@
 <a name="exp_module_geos--geos.GEOSVoronoiDiagram"></a>
 
 ## geos.GEOSVoronoiDiagram ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns the Voronoi polygons or edges of the vertices of the given geometry.
+Returns the 2D Voronoi polygons or edges computed from the vertices of the given geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A newly allocated geometry. NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  
@@ -18,7 +18,7 @@ Returns the Voronoi polygons or edges of the vertices of the given geometry.
 <a name="exp_module_geos--geos.GEOSVoronoiDiagram_r"></a>
 
 ## geos.GEOSVoronoiDiagram\_r ⇒ [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) ⏏
-Returns the Voronoi polygons or edges of the vertices of the given geometry.
+Returns the 2D Voronoi polygons or edges computed from the vertices of the given geometry.
 
 **Kind**: global property of [<code>geos</code>](/typedefs-enums/typedefs-enums.html#module_geos)  
 **Returns**: [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) - A newly allocated geometry. NULL on exception. Caller is responsible for freeing with GEOSGeom_destroy().  

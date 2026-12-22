@@ -8,7 +8,7 @@ Polygonizes a set of Geometries which contain linework that represents the edges
 
 | Param | Type | Description |
 | --- | --- | --- |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
 | ngeoms | <code>number</code> | Size of the geoms array. |
 
 
@@ -44,7 +44,7 @@ Perform the polygonization as GEOSPolygonize() and return the polygonal result a
 | input | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | A single geometry with all the input lines to polygonize. |
 | cuts | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Pointer to hold "cut edges", connected on both ends but not part of output. Caller must free. |
 | dangles | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Pointer to hold "dangles", connected one end but not part of output. Caller must free. |
-| invalidRings | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Pointer to hold invalid outputs, polygons formed but not valid. Caller must free. |
+| invalid | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Pointer to hold invalid outputs, polygons formed but not valid. Caller must free. |
 
 
 ---
@@ -59,7 +59,7 @@ Polygonizes a set of Geometries which contain linework that represents the edges
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
 | ngeoms | <code>number</code> | Size of the geoms array. |
 
 
@@ -74,7 +74,7 @@ Has the same polygonizing behavior as GEOSPolygonize(), but returns a result whi
 
 | Param | Type | Description |
 | --- | --- | --- |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
 | ngeoms | <code>number</code> | Size of the geoms array. |
 
 
@@ -90,8 +90,8 @@ Has the same polygonizing behavior as GEOSPolygonize(), but returns a result whi
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
-| ngems | <code>number</code> | Size of the geoms array. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
+| ngeoms | <code>number</code> | Size of the geoms array. |
 
 
 ---
@@ -105,7 +105,7 @@ Perform the polygonization as GEOSPolygonize() but return only the "cut edges", 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
 | ngeoms | <code>number</code> | Size of the geoms array. |
 
 
@@ -121,7 +121,7 @@ Perform the polygonization as GEOSPolygonize() but return only the "cut edges", 
 | Param | Type | Description |
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
-| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygons. Caller retains ownersihp of both array container and objects. |
+| geoms | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | Array of linear geometries to polygonize. Caller retains ownership of both array container and objects. |
 | ngeoms | <code>number</code> | Size of the geoms array. |
 
 

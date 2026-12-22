@@ -46,7 +46,7 @@ test('GEOSIntersection', (t) => {
   const wkt2 = 'POLYGON ((5 5, 5 15, 15 15, 15 5, 5 5))'
 
   // Define the expected WKT string for the intersection of wkt1 and wkt2
-  const expectedWkt = 'POLYGON ((10 10, 10 5, 5 5, 5 10, 10 10))'
+  const expectedWkt = 'POLYGON ((5 10, 10 10, 10 5, 5 5, 5 10))'
 
   // Convert the WKT strings to geometry pointers
   const geom1 = wktToGeom(wkt1)

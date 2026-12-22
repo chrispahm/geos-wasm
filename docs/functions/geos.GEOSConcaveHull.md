@@ -42,7 +42,7 @@ Returns a "concave hull" of a geometry. A concave hull is a polygon which contai
 | --- | --- | --- |
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | The input geometry |
-| ratio | <code>number</code> | The maximum edge length (0 or greater) |
+| length | <code>number</code> | The maximum edge length (0 or greater) |
 | allowHoles | <code>number</code> | When non-zero, the polygonal output may contain holes. |
 
 
@@ -59,8 +59,8 @@ Constructs a concave hull of a set of polygons, respecting the polygons as const
 | --- | --- | --- |
 | g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | the valid MultiPolygon geometry to process |
 | lengthRatio | <code>number</code> | specifies the Maximum Edge Length as a fraction of the difference between the longest and shortest edge lengths between the polygons. This normalizes the Maximum Edge Length to be scale-free. A value of 1 produces the convex hull; a value of 0 produces the original polygons. |
-| isTight | <code>number</code> | is the concave hull allowed to contain holes? |
-| isHolesAllowed | <code>number</code> | does the hull follow the outer boundaries of the input polygons. |
+| isTight | <code>number</code> | does the hull follow the outer boundaries of the input polygons? |
+| isHolesAllowed | <code>number</code> | is the concave hull allowed to contain holes? |
 
 
 ---
@@ -77,8 +77,8 @@ Constructs a concave hull of a set of polygons, respecting the polygons as const
 | handle | [<code>GEOSContextHandle\_t</code>](/typedefs-enums/typedefs-enums.html#GEOSContextHandle_t) | - |
 | g | [<code>GEOSGeometry</code>](/typedefs-enums/typedefs-enums.html#GEOSGeometry) | the valid MultiPolygon geometry to process |
 | lengthRatio | <code>number</code> | specifies the Maximum Edge Length as a fraction of the difference between the longest and shortest edge lengths between the polygons. This normalizes the Maximum Edge Length to be scale-free. A value of 1 produces the convex hull; a value of 0 produces the original polygons. |
-| isTight | <code>number</code> | is the concave hull allowed to contain holes? |
-| isHolesAllowed | <code>number</code> | does the hull follow the outer boundaries of the input polygons. |
+| isTight | <code>number</code> | does the hull follow the outer boundaries of the input polygons? |
+| isHolesAllowed | <code>number</code> | is the concave hull allowed to contain holes? |
 
 
 ---
