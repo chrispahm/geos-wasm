@@ -27,6 +27,28 @@ import initGeosJs from './src/index.mjs';
 const geos = await initGeosJs();
 ```
 
+### Separate WebAssembly binary
+
+The default entry point embeds the WebAssembly binary in the JavaScript file, so it works everywhere without configuration. `geos-wasm/slim` loads `geos.wasm` as a separate file instead. Browsers can compile it while it downloads and cache it independently: an update of the JavaScript layer (about 14 kB gzipped) does not invalidate the binary (about 600 kB gzipped).
+
+```js
+import initGeosJs from 'geos-wasm/slim'
+
+// loads geos.wasm from the directory of the JavaScript module
+const geos = await initGeosJs()
+```
+
+If your bundler does not copy `geos.wasm` automatically, pass its URL, e.g. with Vite:
+
+```js
+import initGeosJs from 'geos-wasm/slim'
+import wasmUrl from 'geos-wasm/geos.wasm?url'
+
+const geos = await initGeosJs({ wasmUrl })
+```
+
+Instead of `wasmUrl`, you can also pass the bytes (`wasmBinary`) or a compiled `WebAssembly.Module` (`wasmModule`), for example to share it with workers. Serve the file as `application/wasm`; otherwise the browser cannot compile it while streaming.
+
 ### Runtime requirements
 
 The module uses native WebAssembly exception handling, which is available in Chrome 95, Firefox 100, Safari 15.2, and Node.js 17 or newer.

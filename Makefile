@@ -48,10 +48,12 @@ GEOS_EMCC_FLAGS += -O2 --closure 1
 endif
 
 # GEOS_EMCC_FLAGS += -gsource-map -fsanitize=leak
-# output a single js file instead of a .js and .wasm file
-# this is ~33% larger than the two file output, but it's easier to use
-# in different environments...
-GEOS_EMCC_FLAGS += -s SINGLE_FILE=1 -s ALLOW_TABLE_GROWTH=1
+# The module is linked twice from the same objects:
+# - geos.js embeds the binary. It is ~33% larger, but works in every environment
+#   without configuration (default entry point).
+# - slim/geos.js loads slim/geos.wasm, which can be streamed and cached on its own
+#   ("geos-wasm/slim" entry point).
+GEOS_EMCC_FLAGS += -s ALLOW_TABLE_GROWTH=1
 GEOS_EMCC_FLAGS += -s ERROR_ON_UNDEFINED_SYMBOLS=1 -s FORCE_FILESYSTEM=0
 GEOS_EMCC_FLAGS += -s ALLOW_MEMORY_GROWTH=1 $(EH_FLAGS)
 GEOS_EMCC_FLAGS += -s NODEJS_CATCH_EXIT=0 -s NODEJS_CATCH_REJECTION=0
@@ -86,12 +88,18 @@ GEOS_DOCS_BUILD = $(GEOS_SRC)/docs-build
 BATCH_SRC_DIR = src/native
 BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(BUILD_ID).o
 
-geos.js: $(DIST_DIR)/geos.js
+geos.js: $(DIST_DIR)/geos.js $(DIST_DIR)/slim/geos.js
 geos: $(ROOT_DIR)/lib/libgeos.a
 
 $(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
 	mkdir -p $(DIST_DIR); \
 	cd $(DIST_DIR); \
+	EMCC_CORES=4 $(EMXX) $(BATCH_OBJ) $(ROOT_DIR)/lib/libgeos_c.a $(ROOT_DIR)/lib/libgeos.a \
+		-o $@ $(GEOS_EMCC_FLAGS) -s SINGLE_FILE=1;
+
+$(DIST_DIR)/slim/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
+	mkdir -p $(DIST_DIR)/slim; \
+	cd $(DIST_DIR)/slim; \
 	EMCC_CORES=4 $(EMXX) $(BATCH_OBJ) $(ROOT_DIR)/lib/libgeos_c.a $(ROOT_DIR)/lib/libgeos.a \
 		-o $@ $(GEOS_EMCC_FLAGS);
 

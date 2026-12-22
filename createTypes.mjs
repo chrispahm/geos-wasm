@@ -153,11 +153,23 @@ export interface Config {
   autoInit?: boolean;
   errorHandler?: (message: string) => void;
   noticeHandler?: (message: string) => void;
+  /**
+    * URL of geos.wasm. Only used by "geos-wasm/slim".
+    * @default geos.wasm next to the JavaScript module
+  */
+  wasmUrl?: string | URL;
+  /** Bytes of geos.wasm, used instead of fetching it. Only used by "geos-wasm/slim". */
+  wasmBinary?: ArrayBuffer | Uint8Array;
+  /** Compiled geos.wasm, e.g. shared with a worker. Only used by "geos-wasm/slim". */
+  wasmModule?: WebAssembly.Module;
 }
 
 export default function initGeosJs(config?: Config): Promise<geos>;`
 
 fs.writeFileSync(`${outputDir}/geos.esm.d.ts`, output)
+fs.writeFileSync(`${outputDir}/geos.slim.esm.d.ts`, `export * from './geos.esm.js'
+export { default } from './geos.esm.js'
+`)
 
 // and for the helper module
 const helperTemplateData = await jsdoc2md.getTemplateData({

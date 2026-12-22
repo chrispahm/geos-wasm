@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- `geos-wasm/slim` entry point that loads the WebAssembly binary from a separate, cacheable `geos.wasm`. The binary can also be supplied through the `wasmUrl`, `wasmBinary` or `wasmModule` options. The default entry point still embeds it.
+
+### Fixed
+
+- `initGeosJs()` rejects when the WebAssembly module cannot be loaded, instead of never settling, and can be called again afterwards.
+- `geosGeomToGeojson()` wrote past its buffer for lines and polygons with Z values, which could corrupt memory or crash, and returned wrong coordinates for ZM geometries
+- `geosGeomToGeojson()` returned `null` for LinearRings instead of a LineString, dropped a Z value of `0` in MultiPoints, and included invalid coordinates for empty Points in MultiPoints. M values are never written
+- `geojsonToGeosGeom()` read arbitrary memory when only some coordinates of a geometry had a Z value. Missing Z values are now `NaN`
+
 ## [4.0.0](https://github.com/chrispahm/geos-wasm/compare/v3.2.0...v4.0.0) - 2026-12-22
 
 ### Breaking changes

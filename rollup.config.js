@@ -1,10 +1,28 @@
 import resolve from '@rollup/plugin-node-resolve'
 import commonjs from '@rollup/plugin-commonjs'
 import terser from '@rollup/plugin-terser'
-import { readFileSync } from 'fs'
+import { copyFileSync, readFileSync } from 'fs'
 import nodePolyfills from 'rollup-plugin-polyfill-node'
 
 const pkg = JSON.parse(readFileSync('./package.json'))
+
+const modulePlugins = () => [
+  resolve({
+    browser: true,
+    preferBuiltins: false
+  }),
+  commonjs({
+    transformMixedEsModules: true
+  }),
+  nodePolyfills({
+    include: null
+  }),
+  terser({
+    format: {
+      semicolons: false
+    }
+  })
+]
 
 export default [
   {
@@ -24,22 +42,24 @@ export default [
         format: 'es'
       }
     ],
+    plugins: modulePlugins()
+  },
+  {
+    input: 'src/slim.mjs',
+    external: ['module', 'node:module'],
+    output: {
+      file: 'build/package/geos.slim.esm.js',
+      inlineDynamicImports: true,
+      format: 'es'
+    },
     plugins: [
-      resolve({
-        browser: true,
-        preferBuiltins: false
-      }),
-      commonjs({
-        transformMixedEsModules: true
-      }),
-      nodePolyfills({
-        include: null
-      }),
-      terser({
-        format: {
-          semicolons: false
+      ...modulePlugins(),
+      {
+        name: 'copy-wasm',
+        writeBundle () {
+          copyFileSync('build/package/slim/geos.wasm', 'build/package/geos.wasm')
         }
-      })
+      }
     ]
   },
   {
