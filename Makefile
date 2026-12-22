@@ -9,7 +9,9 @@ GEOS_URL = "http://download.osgeo.org/geos/geos-$(GEOS_VERSION).tar.bz2"
 PWD = $(shell pwd)
 SRC_DIR = build/native/src
 SRC_DIR_FULL = $(PWD)/$(SRC_DIR)
-ROOT_DIR = $(PWD)/build/native/usr-$(EMCC_VERSION)
+# Keep artifacts of incompatible toolchains and exception models apart.
+BUILD_ID = $(EMCC_VERSION)-wasm-eh
+ROOT_DIR = $(PWD)/build/native/usr-$(BUILD_ID)
 DIST_DIR = $(PWD)/build/package
 PREFIX = --prefix=$(ROOT_DIR)
 PREFIX_CMAKE = "-DCMAKE_INSTALL_PREFIX=$(ROOT_DIR)"
@@ -20,8 +22,13 @@ else
 TYPE_FLAGS = -O3
 endif
 
-# EMCC_CFLAGS = $(TYPE_FLAGS) -fexceptions -s ERROR_ON_UNDEFINED_SYMBOLS=0
-EMCC_CFLAGS = $(TYPE_FLAGS) -fexceptions
+# Use native WebAssembly exceptions. Emscripten's JavaScript-based exceptions
+# (-fexceptions) route every call inside a C++ try/cleanup scope through JS.
+# All objects and the final link must use the same exception model.
+EH_FLAGS = -fwasm-exceptions -s SUPPORT_LONGJMP=wasm
+
+# EMCC_CFLAGS = $(TYPE_FLAGS) $(EH_FLAGS) -s ERROR_ON_UNDEFINED_SYMBOLS=0
+EMCC_CFLAGS = $(TYPE_FLAGS) $(EH_FLAGS)
 EMMAKE ?= EMCC_CFLAGS="$(EMCC_CFLAGS)" emmake
 EMCMAKE ?= emcmake
 EMCC ?= CFLAGS="$(EMCC_CFLAGS)" emcc
@@ -34,7 +41,10 @@ GEOS_EMCC_FLAGS :=
 ifeq ($(type), debug)
 GEOS_EMCC_FLAGS += -gsource-map -fsanitize=address
 else
-GEOS_EMCC_FLAGS += -O3 --closure 1
+# Link with -O2: Safari 26.0 fails to catch native exceptions in catch(...) with
+# -O3 linked modules (https://bugs.webkit.org/show_bug.cgi?id=299629). Objects
+# are still compiled with -O3.
+GEOS_EMCC_FLAGS += -O2 --closure 1
 endif
 
 # GEOS_EMCC_FLAGS += -gsource-map -fsanitize=leak
@@ -43,7 +53,7 @@ endif
 # in different environments...
 GEOS_EMCC_FLAGS += -s SINGLE_FILE=1 -s ALLOW_TABLE_GROWTH=1
 GEOS_EMCC_FLAGS += -s ERROR_ON_UNDEFINED_SYMBOLS=1 -s FORCE_FILESYSTEM=0
-GEOS_EMCC_FLAGS += -s ALLOW_MEMORY_GROWTH=1 -s DISABLE_EXCEPTION_CATCHING=0
+GEOS_EMCC_FLAGS += -s ALLOW_MEMORY_GROWTH=1 $(EH_FLAGS)
 GEOS_EMCC_FLAGS += -s NODEJS_CATCH_EXIT=0 -s NODEJS_CATCH_REJECTION=0
 GEOS_EMCC_FLAGS += -s WASM=1 -s EXPORT_ES6=1 -s MODULARIZE=1 -s 'EXPORT_NAME="CModule"'
 
@@ -70,11 +80,11 @@ GEOS_EMCC_FLAGS += -s EXPORTED_RUNTIME_METHODS="[\
 ########
 
 GEOS_SRC = $(SRC_DIR)/geos-$(GEOS_VERSION)
-GEOS_BUILD = $(GEOS_SRC)/build-$(EMCC_VERSION)
+GEOS_BUILD = $(GEOS_SRC)/build-$(BUILD_ID)
 GEOS_DOCS_BUILD = $(GEOS_SRC)/docs-build
 
 BATCH_SRC_DIR = src/native
-BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(EMCC_VERSION).o
+BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(BUILD_ID).o
 
 geos.js: $(DIST_DIR)/geos.js
 geos: $(ROOT_DIR)/lib/libgeos.a

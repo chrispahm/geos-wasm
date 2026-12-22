@@ -273,6 +273,69 @@ test('GEOSWASMContains supports prepared/unprepared and null semantics', (t) => 
   t.end()
 })
 
+test('GEOSWASMContains point lookup matches the C API for valid and invalid polygons', (t) => {
+  const polygons = {
+    'polygon with hole': 'POLYGON ((0 0, 20 0, 20 20, 0 20, 0 0), (5 5, 10 5, 10 10, 5 10, 5 5))',
+    multipolygon: 'MULTIPOLYGON (((0 0, 8 0, 8 8, 0 8, 0 0), (2 2, 6 2, 6 6, 2 6, 2 2)), ((12 0, 20 0, 16 10, 12 0)))',
+    rectangle: 'POLYGON ((0 0, 20 0, 20 20, 0 20, 0 0))',
+    'empty polygon': 'POLYGON EMPTY',
+    'overlapping holes': 'POLYGON ((0 0, 20 0, 20 20, 0 20, 0 0), (2 2, 10 2, 10 10, 2 10, 2 2), (6 6, 14 6, 14 14, 6 14, 6 6))',
+    'overlapping parts': 'MULTIPOLYGON (((0 0, 10 0, 10 10, 0 10, 0 0)), ((5 5, 15 5, 15 15, 5 15, 5 5)))',
+    'adjacent parts': 'MULTIPOLYGON (((0 0, 10 0, 10 10, 0 10, 0 0)), ((10 0, 20 0, 20 10, 10 10, 10 0)))',
+    'hole outside shell': 'POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0), (8 2, 14 2, 14 6, 8 6, 8 2))',
+    bowtie: 'POLYGON ((0 0, 10 10, 10 0, 0 10, 0 0))',
+    'non-finite vertex': 'POLYGON ((0 0, 10 0, nan nan, 0 10, 0 0))'
+  }
+  const queries = [
+    wktToGeom('POINT EMPTY'),
+    geos.GEOSGeom_createPointFromXY(NaN, 1),
+    geos.GEOSGeom_createPointFromXY(1, NaN),
+    // Non-Point inputs in the same batch use the ordinary predicate.
+    wktToGeom('LINESTRING (1 1, 1.5 1.5)'),
+    wktToGeom('MULTIPOINT ((1 1), (0 0))')
+  ]
+  for (let x = -1; x <= 21; x++) {
+    for (let y = -1; y <= 21; y++) {
+      queries.push(geos.GEOSGeom_createPointFromXY(x, y))
+      queries.push(geos.GEOSGeom_createPointFromXY(x + 0.5, y + 0.25))
+    }
+  }
+  const count = queries.length
+  const right = pointerArray(queries)
+  const results = uint8Array(count)
+
+  try {
+    for (const [name, wkt] of Object.entries(polygons)) {
+      const left = wktToGeom(wkt)
+      const prepared = geos.GEOSPrepare(left)
+      const scalarPrepared = geos.GEOSPrepare(left)
+      try {
+        t.equal(geos.GEOSWASMContains(left, right, count, results), 1, `${name}: batch succeeds`)
+        t.deepEqual(
+          readBytes(results, count),
+          queries.map((query) => geos.GEOSContains(left, query)),
+          `${name}: batch matches GEOSContains`
+        )
+        t.equal(geos.GEOSWASMPreparedContains(prepared, right, count, results), 1, `${name}: prepared batch succeeds`)
+        t.deepEqual(
+          readBytes(results, count),
+          queries.map((query) => geos.GEOSPreparedContains(scalarPrepared, query)),
+          `${name}: prepared batch matches GEOSPreparedContains`
+        )
+      } finally {
+        geos.GEOSPreparedGeom_destroy(scalarPrepared)
+        geos.GEOSPreparedGeom_destroy(prepared)
+        destroyGeoms(left)
+      }
+    }
+  } finally {
+    Module._free(results)
+    Module._free(right)
+    destroyGeoms(...queries)
+  }
+  t.end()
+})
+
 test('GEOSWASMContains retains C API curve-linearization fallbacks', (t) => {
   const polygon = wktToGeom('POLYGON ((-20 -20, 20 -20, 20 20, -20 20, -20 -20))')
   const curve = wktToGeom('CIRCULARSTRING (0 0, 5 5, 10 0)')

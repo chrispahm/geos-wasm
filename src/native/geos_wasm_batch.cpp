@@ -2,12 +2,18 @@
 #include "geos_wasm_batch.h"
 
 #define USE_UNSTABLE_GEOS_CPP_API
+#include <geos/algorithm/locate/IndexedPointInAreaLocator.h>
+#include <geos/algorithm/locate/PointOnGeometryLocator.h>
 #include <geos/geom/Coordinate.h>
 #include <geos/geom/CoordinateSequence.h>
 #include <geos/geom/Geometry.h>
 #include <geos/geom/GeometryFactory.h>
+#include <geos/geom/LinearRing.h>
+#include <geos/geom/Location.h>
 #include <geos/geom/Point.h>
+#include <geos/geom/Polygon.h>
 #include <geos/geom/prep/PreparedGeometry.h>
+#include <geos/geom/prep/PreparedPolygon.h>
 #include <geos/index/strtree/TemplateSTRtree.h>
 
 #include <algorithm>
@@ -82,6 +88,110 @@ inline const geos::geom::CoordinateXY* nonEmptyPointCoordinate(
         ? nullptr
         : &coordinates->getAt<geos::geom::CoordinateXY>(0);
 }
+
+// Below this batch size, building ring indexes is not worthwhile.
+const uint32_t kMinIndexedContainsCount = 8;
+
+// Indexed equivalent of GEOS's SimplePointInAreaLocator, which the unprepared
+// contains predicate uses for Points. Every ring has its own index because
+// counting crossings over all rings at once (as a PreparedPolygon does) gives
+// different results for invalid input such as overlapping holes or polygons.
+class PolygonalPointLocator {
+public:
+    // Returns false if the geometry must use the ordinary predicate instead.
+    bool init(const NativeGeometry* geometry)
+    {
+        const geos::geom::GeometryTypeId type = geometry->getGeometryTypeId();
+        if(type != geos::geom::GEOS_POLYGON && type != geos::geom::GEOS_MULTIPOLYGON) {
+            return false;
+        }
+        m_envelope = geometry->getEnvelopeInternal();
+        for(std::size_t i = 0; i < geometry->getNumGeometries(); ++i) {
+            const auto* polygon = static_cast<const geos::geom::Polygon*>(
+                geometry->getGeometryN(i));
+            if(polygon->isEmpty()) {
+                continue;
+            }
+            m_polygons.emplace_back();
+            std::vector<Ring>& rings = m_polygons.back();
+            rings.reserve(1 + polygon->getNumInteriorRing());
+            if(!addRing(rings, polygon->getExteriorRing())) {
+                return false;
+            }
+            for(std::size_t j = 0; j < polygon->getNumInteriorRing(); ++j) {
+                if(!addRing(rings, polygon->getInteriorRingN(j))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    bool contains(const NativePoint* point)
+    {
+        const geos::geom::CoordinateXY* coordinate = nonEmptyPointCoordinate(point);
+        if(coordinate == nullptr || !m_envelope->covers(coordinate)) {
+            return false;
+        }
+        for(std::vector<Ring>& rings : m_polygons) {
+            const geos::geom::Location location = locateInPolygon(rings, coordinate);
+            if(location != geos::geom::Location::EXTERIOR) {
+                return location == geos::geom::Location::INTERIOR;
+            }
+        }
+        return false;
+    }
+
+private:
+    using Locator = geos::algorithm::locate::IndexedPointInAreaLocator;
+
+    struct Ring {
+        const geos::geom::Envelope* envelope;
+        // The locator builds its index lazily on the first query.
+        std::unique_ptr<Locator> locator;
+    };
+
+    static bool addRing(std::vector<Ring>& rings, const geos::geom::LinearRing* ring)
+    {
+        // Non-finite ordinates have no usable order in the interval index.
+        const geos::geom::CoordinateSequence* coordinates = ring->getCoordinatesRO();
+        for(std::size_t i = 0; i < coordinates->size(); ++i) {
+            const auto& coordinate = coordinates->getAt<geos::geom::CoordinateXY>(i);
+            if(!std::isfinite(coordinate.x) || !std::isfinite(coordinate.y)) {
+                return false;
+            }
+        }
+        rings.push_back({
+            ring->getEnvelopeInternal(),
+            std::unique_ptr<Locator>(new Locator(*ring))
+        });
+        return true;
+    }
+
+    static geos::geom::Location locateInPolygon(
+        std::vector<Ring>& rings,
+        const geos::geom::CoordinateXY* coordinate)
+    {
+        using geos::geom::Location;
+        for(std::size_t i = 0; i < rings.size(); ++i) {
+            const Location location = rings[i].envelope->covers(coordinate)
+                ? rings[i].locator->locate(coordinate)
+                : Location::EXTERIOR;
+            if(location == Location::BOUNDARY) {
+                return Location::BOUNDARY;
+            }
+            const bool isShell = i == 0;
+            if(isShell != (location == Location::INTERIOR)) {
+                // Outside the shell or inside a hole.
+                return Location::EXTERIOR;
+            }
+        }
+        return Location::INTERIOR;
+    }
+
+    const geos::geom::Envelope* m_envelope = nullptr;
+    std::vector<std::vector<Ring>> m_polygons;
+};
 
 const uint32_t kNoIndex = std::numeric_limits<uint32_t>::max();
 const int kPointBatchIneligible = -1;
@@ -489,9 +599,16 @@ int GEOSWASMContains_r(
     try {
         const NativeGeometry* nativeLeft = asGeometry(left);
         const bool directLeft = supportsDirectContains(nativeLeft);
+        PolygonalPointLocator pointLocator;
+        const bool usePointLocator =
+            count >= kMinIndexedContainsCount && pointLocator.init(nativeLeft);
         for(uint32_t i = 0; i < count; ++i) {
             const NativeGeometry* right = asGeometry(rightGeometries[i]);
             if(right == nullptr) {
+                continue;
+            }
+            if(usePointLocator && right->getGeometryTypeId() == geos::geom::GEOS_POINT) {
+                results[i] = pointLocator.contains(static_cast<const NativePoint*>(right)) ? 1 : 0;
                 continue;
             }
             if(directLeft && supportsDirectContains(right)) {
@@ -540,9 +657,23 @@ int GEOSWASMPreparedContains_r(
 
     try {
         const NativePreparedGeometry* nativeLeft = asPreparedGeometry(preparedLeft);
+        const auto* preparedPolygon =
+            dynamic_cast<const geos::geom::prep::PreparedPolygon*>(nativeLeft);
+        const geos::geom::Envelope* leftEnvelope =
+            nativeLeft->getGeometry().getEnvelopeInternal();
         for(uint32_t i = 0; i < count; ++i) {
             const NativeGeometry* right = asGeometry(rightGeometries[i]);
             if(right == nullptr) {
+                continue;
+            }
+            if(preparedPolygon != nullptr &&
+                right->getGeometryTypeId() == geos::geom::GEOS_POINT) {
+                // PreparedPolygon::contains reduces to this lookup for Points.
+                const geos::geom::CoordinateXY* coordinate =
+                    nonEmptyPointCoordinate(static_cast<const NativePoint*>(right));
+                results[i] = coordinate != nullptr && leftEnvelope->covers(coordinate) &&
+                    preparedPolygon->getPointLocator()->locate(coordinate) ==
+                        geos::geom::Location::INTERIOR ? 1 : 0;
                 continue;
             }
             if(supportsDirectContains(right)) {

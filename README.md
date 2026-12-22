@@ -27,6 +27,10 @@ import initGeosJs from './src/index.mjs';
 const geos = await initGeosJs();
 ```
 
+### Runtime requirements
+
+The module uses native WebAssembly exception handling, which is available in Chrome 95, Firefox 100, Safari 15.2, and Node.js 17 or newer.
+
 ## Example
 
 ```js

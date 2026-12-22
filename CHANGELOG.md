@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Build with native WebAssembly exceptions (`-fwasm-exceptions`) instead of Emscripten's JavaScript-based exceptions. This speeds up most operations and reduces the bundle size, but requires a runtime with WebAssembly exception handling (Chrome 95, Firefox 100, Safari 15.2, Node.js 17 or newer)
+- `GEOSWASMContains` and `GEOSWASMPreparedContains` locate Points in polygons through a point-in-area index
+
 ## [3.2.0](https://github.com/chrispahm/geos-wasm/compare/v3.1.1...v3.2.0) - 2026-12-22
 
 ### Added
