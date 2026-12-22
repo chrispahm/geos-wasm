@@ -321,5 +321,16 @@ GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\
   '_GEOSCurveToLineParams_create',\
   '_GEOSCurveToLineParams_destroy',\
   '_GEOSLineToCurveParams_create',\
-  '_GEOSLineToCurveParams_destroy'\
+  '_GEOSLineToCurveParams_destroy',\
+  '_GEOSWASMTotalBounds_r',\
+  '_GEOSWASMReadPointCoordinates_r',\
+  '_GEOSWASMCreatePointsFromCoordinates_r',\
+  '_GEOSWASMArea_r',\
+  '_GEOSWASMContains_r',\
+  '_GEOSWASMPreparedContains_r',\
+  '_GEOSWASMBufferWithParams_r',\
+  '_GEOSWASMClipByRect_r',\
+  '_GEOSWASMSTRtreeInsert_r',\
+  '_GEOSWASMSTRtreeQuery_r',\
+  '_GEOSWASMSTRtreeNearest_r'\
 ]"

@@ -73,14 +73,21 @@ GEOS_SRC = $(SRC_DIR)/geos-$(GEOS_VERSION)
 GEOS_BUILD = $(GEOS_SRC)/build-$(EMCC_VERSION)
 GEOS_DOCS_BUILD = $(GEOS_SRC)/docs-build
 
+BATCH_SRC_DIR = src/native
+BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(EMCC_VERSION).o
+
 geos.js: $(DIST_DIR)/geos.js
 geos: $(ROOT_DIR)/lib/libgeos.a
 
-$(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a
+$(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
 	mkdir -p $(DIST_DIR); \
 	cd $(DIST_DIR); \
-	EMCC_CORES=4 $(EMXX) $(ROOT_DIR)/lib/libgeos.a $(ROOT_DIR)/lib/libgeos_c.a \
+	EMCC_CORES=4 $(EMXX) $(BATCH_OBJ) $(ROOT_DIR)/lib/libgeos_c.a $(ROOT_DIR)/lib/libgeos.a \
 		-o $@ $(GEOS_EMCC_FLAGS);
+
+$(BATCH_OBJ): $(BATCH_SRC_DIR)/geos_wasm_batch.cpp $(BATCH_SRC_DIR)/geos_wasm_batch.h $(ROOT_DIR)/lib/libgeos.a
+	mkdir -p $(dir $@); \
+	$(EMXX) $(EMCC_CFLAGS) -std=c++17 -I$(ROOT_DIR)/include -c $< -o $@
 
 $(ROOT_DIR)/lib/libgeos.a: $(GEOS_BUILD)/Makefile
 	cmake -S $(GEOS_SRC) -B $(GEOS_DOCS_BUILD) -DBUILD_DOCUMENTATION=YES -DBUILD_TESTING=OFF; \

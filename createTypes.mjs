@@ -4,6 +4,7 @@ import fs from 'fs'
 /* input and output paths */
 const inputFile = './src/allCFunctions.mjs'
 const functionsFile = './src/addGeosFunctions.mjs'
+const nativeFunctionsFile = './src/native/geosWasmBatch.mjs'
 const outputDir = './build/package'
 const helpersDir = './build/package/helpers'
 const emscriptenTypes = fs.readFileSync('./node_modules/@types/emscripten/index.d.ts', 'utf8')
@@ -13,7 +14,7 @@ if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir)
 
 /* get template data */
 const templateData = await jsdoc2md.getTemplateData({
-  files: [inputFile, functionsFile],
+  files: [inputFile, functionsFile, nativeFunctionsFile],
   configure: './jsdoc.conf'
 })
 
@@ -92,7 +93,7 @@ const allModuleFunctions = templateData
 // All typedefs
 const allTypedefs = templateData.map((identifier) => {
   if (identifier.kind === 'typedef') {
-    return `type ${identifier.name} = ${identifier.type.names[0]}`
+    return `export type ${identifier.name} = ${identifier.type.names[0]}`
   }
   return ''
 }).filter(Boolean)
@@ -104,7 +105,7 @@ const allCallbacks = templateData.map((identifier) => {
       return `${param.name}: ${param.type.names[0]}`
     })
 
-    return `type ${identifier.name} = (${params.join(', ')}) => void`
+    return `export type ${identifier.name} = (${params.join(', ')}) => void`
   }
   return ''
 }).filter(Boolean)
@@ -126,7 +127,9 @@ const allEnums = templateData.map((identifier) => {
 const output = `
 ${emscriptenTypes}
 
-interface Module extends EmscriptenModule {
+export interface Module extends EmscriptenModule {
+  addFunction(func: (...args: any[]) => any, signature?: string): number;
+  removeFunction(funcPtr: number): void;
   ${allModuleFunctions.join('\n  ')}
 }
 
@@ -136,13 +139,13 @@ ${allCallbacks.join('\n')}
 
 ${allEnums.join('\n')}
 
-interface geos {
+export interface geos {
   ${templateData.filter((identifier) => identifier.kind === 'enum').map(({ name }) => `${name.replace('geos.', '')}: typeof ${name.replace('geos.', '')}`).join('\n  ')}
   ${allFunctionsTypes.join('\n  ')}
   Module: Module;
 }
 
-interface Config {
+export interface Config {
   /** 
     * If autoInit is true, the GEOS library will be initialized when the geos object is created.
     * @default true
@@ -152,9 +155,7 @@ interface Config {
   noticeHandler?: (message: string) => void;
 }
 
-declare module 'geos-wasm' {
-  export default function initGeosJs(config?: Config): Promise<geos>;
-}`
+export default function initGeosJs(config?: Config): Promise<geos>;`
 
 fs.writeFileSync(`${outputDir}/geos.esm.d.ts`, output)
 
