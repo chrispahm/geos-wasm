@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0](https://github.com/chrispahm/geos-wasm/compare/v3.2.0...v4.0.0) - 2026-12-22
+
+### Breaking changes
+
+- The module now requires a runtime with native WebAssembly exception handling: Chrome 95, Firefox 100, Safari 15.2, or Node.js 17 or newer
+
+### Added
+
+- Native `GEOSWASM*` batch functions that process whole arrays of geometries in one call: total bounds, reading and creating Points, area, contains (plain and prepared), buffer, clip by rectangle, and STRtree insert, query, and nearest. `GEOSWASMContains` and `GEOSWASMPreparedContains` locate Points in polygons through a point-in-area index
+
+### Changed
+
+- Build with native WebAssembly exceptions (`-fwasm-exceptions`) instead of Emscripten's JavaScript-based exceptions, which speeds up most operations and reduces the bundle size
+- Link with `-O2` to avoid a [Safari 26.0 bug](https://bugs.webkit.org/show_bug.cgi?id=299629) in modules with native exceptions
+
 ## [3.2.0](https://github.com/chrispahm/geos-wasm/compare/v3.1.1...v3.2.0) - 2026-12-22
 
 ### Added

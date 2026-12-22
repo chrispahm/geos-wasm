@@ -1,6 +1,7 @@
 import { JSDOM } from 'jsdom'
 import { writeFileSync, readFileSync } from 'fs'
 import process from 'process'
+import { geosWasmBatchFunctionNames } from './src/native/geosWasmBatch.mjs'
 
 const { GEOS_VERSION } = JSON.parse(readFileSync('package.json', 'utf-8'))
 
@@ -515,16 +516,19 @@ const generateGeosFunctions = (html) => {
       uniqueParamTypes.add(func.returnType)
   })
   // console.log('Unique param types:', Array.from(uniqueParamTypes))
-  // write all _r functions to a GEOS_EMCC_FLAGS.mk to import for make
-  // write GEOS_EMCC_FLAGS.mk
+  // Write all _r exports plus the separately maintained GEOSWASM exports.
+  const exportedFunctionNames = functions
+    .filter((func) => (func.name.endsWith('_r') && func.name !== 'initGEOS_r') || func.name === 'GEOSversion' || standaloneFunctionNames.has(func.name))
+    .map((func) => func.name)
+    .concat(geosWasmBatchFunctionNames)
+
   writeFileSync(
     'GEOS_EMCC_FLAGS.mk',
     `GEOS_EMCC_FLAGS += -s EXPORTED_FUNCTIONS="[\\
   '_free',\\
   '_malloc',\\
-` + functions
-      .filter((func) => (func.name.endsWith('_r') && func.name !== 'initGEOS_r') || func.name === 'GEOSversion' || standaloneFunctionNames.has(func.name))
-      .map((func) => `  '_${func.name}'`)
+` + exportedFunctionNames
+      .map((func) => `  '_${func}'`)
       .join(',\\\n') +
       '\\\n]"'
   )

@@ -1,4 +1,5 @@
 import addGeosFunctions from './addGeosFunctions.mjs'
+import addGEOSWASMBatchFunctions from './native/geosWasmBatch.mjs'
 
 /**
  * @module geos
@@ -70,8 +71,9 @@ export function initCFunctions (config = {}) {
   const Module = geos.Module
   geos._ctx = null
 
-  // Add the GEOS functions to the Module using side effects
+  // Add generated GEOS and manual GEOSWASM functions using side effects
   addGeosFunctions(Module, geos)
+  addGEOSWASMBatchFunctions(Module, geos)
 
   const lastGEOSError = null
   // Define a function to handle errors and notices
