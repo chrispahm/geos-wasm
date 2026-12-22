@@ -535,7 +535,7 @@ const generateGeosFunctions = (html) => {
 
 // Usage example
 try {
-  const htmlFilePath = `./build/native/src/geos-${GEOS_VERSION}/doxygen/doxygen_docs/html/geos__c_8h.html`
+  const htmlFilePath = `./build/native/src/geos-${GEOS_VERSION}/docs-build/doxygen/doxygen_docs/html/geos__c_8h.html`
   const html = readFileSync(htmlFilePath, 'utf-8')
   // const url = 'https://libgeos.org/doxygen/geos__c_8h.html'
   // const html = await fetch(url).then((res) => res.text())

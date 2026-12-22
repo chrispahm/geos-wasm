@@ -1,3 +1,5 @@
+.DEFAULT_GOAL := geos.js
+
 # Read GEOS_VERSION from package.json
 PACKAGE_JSON = package.json
 GEOS_VERSION = $(shell node -e "console.log(require('./package.json').GEOS_VERSION)")
@@ -7,7 +9,7 @@ GEOS_URL = "http://download.osgeo.org/geos/geos-$(GEOS_VERSION).tar.bz2"
 PWD = $(shell pwd)
 SRC_DIR = build/native/src
 SRC_DIR_FULL = $(PWD)/$(SRC_DIR)
-ROOT_DIR = $(PWD)/build/native/usr
+ROOT_DIR = $(PWD)/build/native/usr-$(EMCC_VERSION)
 DIST_DIR = $(PWD)/build/package
 PREFIX = --prefix=$(ROOT_DIR)
 PREFIX_CMAKE = "-DCMAKE_INSTALL_PREFIX=$(ROOT_DIR)"
@@ -24,6 +26,7 @@ EMMAKE ?= EMCC_CFLAGS="$(EMCC_CFLAGS)" emmake
 EMCMAKE ?= emcmake
 EMCC ?= CFLAGS="$(EMCC_CFLAGS)" emcc
 EMXX ?= CXXFLAGS="$(EMCC_CFLAGS)" em++
+EMCC_VERSION := $(shell $(EMCC) --version | awk 'NR == 1 { for (i = 1; i <= NF; i++) if ($$i ~ /^[0-9]+\.[0-9]+\.[0-9]+/) { print $$i; exit } }')
 EMCONFIGURE ?= CXXFLAGS="$(EMCC_CFLAGS)" CFLAGS="$(EMCC_CFLAGS)" emconfigure
 
 GEOS_EMCC_FLAGS :=
@@ -67,6 +70,8 @@ GEOS_EMCC_FLAGS += -s EXPORTED_RUNTIME_METHODS="[\
 ########
 
 GEOS_SRC = $(SRC_DIR)/geos-$(GEOS_VERSION)
+GEOS_BUILD = $(GEOS_SRC)/build-$(EMCC_VERSION)
+GEOS_DOCS_BUILD = $(GEOS_SRC)/docs-build
 
 geos.js: $(DIST_DIR)/geos.js
 geos: $(ROOT_DIR)/lib/libgeos.a
@@ -77,19 +82,18 @@ $(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a
 	EMCC_CORES=4 $(EMXX) $(ROOT_DIR)/lib/libgeos.a $(ROOT_DIR)/lib/libgeos_c.a \
 		-o $@ $(GEOS_EMCC_FLAGS);
 
-$(ROOT_DIR)/lib/libgeos.a: $(GEOS_SRC)/build/Makefile
-	cd $(GEOS_SRC); \
-	cmake -DBUILD_DOCUMENTATION=YES; \
-	cmake --build . --target docs; \
-	cd ./build; \
+$(ROOT_DIR)/lib/libgeos.a: $(GEOS_BUILD)/Makefile
+	cmake -S $(GEOS_SRC) -B $(GEOS_DOCS_BUILD) -DBUILD_DOCUMENTATION=YES -DBUILD_TESTING=OFF; \
+	cmake --build $(GEOS_DOCS_BUILD) --target docs; \
+	cd $(GEOS_BUILD); \
 	$(EMMAKE) make -j4 install;
 
-$(GEOS_SRC)/build/Makefile: $(GEOS_SRC)/CMakeLists.txt
-	cd $(GEOS_SRC); \
-	rm -rf $(ROOT_DIR)/lib/cmake; \
-	mkdir build; \
-	cd build; \
-	$(EMCMAKE) cmake .. $(PREFIX_CMAKE) -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+$(GEOS_BUILD)/Makefile: $(GEOS_SRC)/CMakeLists.txt
+	rm -rf $(GEOS_BUILD) $(GEOS_SRC)/CMakeFiles $(ROOT_DIR)/lib/cmake; \
+	rm -f $(GEOS_SRC)/CMakeCache.txt; \
+	mkdir -p $(GEOS_BUILD); \
+	cd $(GEOS_BUILD); \
+	$(EMCMAKE) cmake -S .. -B . $(PREFIX_CMAKE) -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
         -DCMAKE_PREFIX_PATH=$(ROOT_DIR) -DCMAKE_FIND_ROOT_PATH=$(ROOT_DIR) \
 
 $(GEOS_SRC)/CMakeLists.txt:

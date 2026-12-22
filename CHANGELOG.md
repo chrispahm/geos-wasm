@@ -18,12 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Switched to [GEOS 3.15.1](https://github.com/libgeos/geos/releases/tag/3.15.1)
 - Link the WASM module with `em++` so the C++ runtime is included by current Emscripten releases
+- Require Emscripten 4.0.20 or newer for the C++ runtime required by GEOS 3.15
 - Updated geometry output expectations and tolerance handling for GEOS 3.15
 
 ### Fixed
 
 - Restored complete reentrant signatures when Doxygen omits unnamed parameters
 - Added TypeScript mappings for float and `size_t` pointers
+- Rebuild native artifacts automatically after Emscripten changes and isolate the Doxygen CMake build
+- Preserve Node's `createRequire` when bundling current Emscripten output
 
 ## [3.1.1](https://github.com/chrispahm/geos-wasm/compare/v3.1.1...v3.0.2) - 2024-12-08
 

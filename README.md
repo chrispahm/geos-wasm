@@ -69,7 +69,7 @@ Please refer to the
 
 ### Prerequisites
 
-- [Emscripten](https://emscripten.org/docs/getting_started/downloads.html)
+- [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) 4.0.20 or newer
 - [Node.js](https://nodejs.org/en/download/)
 - [Doxygen](https://www.doxygen.nl/download.html)
 

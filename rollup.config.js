@@ -9,6 +9,7 @@ const pkg = JSON.parse(readFileSync('./package.json'))
 export default [
   {
     input: 'src/index.mjs',
+    external: ['module', 'node:module'],
     output: [
       {
         name: 'geos',
