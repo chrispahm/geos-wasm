@@ -164,7 +164,7 @@ onUnmounted(() => {
     <div id="mic-options">
       <div>
         <label for="tolerance-input">Tolerance:</label>
-        <input type="range" id="tolerance-input" value="0.0" min="0.0" max="0.002" step="0.0001">
+        <input type="range" id="tolerance-input" value="0.0001" min="0.0001" max="0.002" step="0.0001">
       </div>
     </div>
   </div>
