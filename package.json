@@ -1,6 +1,6 @@
 {
   "name": "geos-wasm",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "GEOS_VERSION": "3.15.1",
   "description": "A WebAssembly build of GEOS",
   "type": "module",
@@ -13,6 +13,11 @@
       "types": "./build/package/geos.esm.d.ts",
       "default": "./build/package/geos.esm.js"
     },
+    "./slim": {
+      "types": "./build/package/geos.slim.esm.d.ts",
+      "default": "./build/package/geos.slim.esm.js"
+    },
+    "./geos.wasm": "./build/package/geos.wasm",
     "./helpers": {
       "types": "./build/package/helpers/geos.helpers.esm.d.ts",
       "default": "./build/package/helpers/geos.helpers.esm.js"
@@ -20,6 +25,9 @@
   },
   "typesVersions": {
     "*": {
+      "slim": [
+        "./build/package/geos.slim.esm.d.ts"
+      ],
       "helpers": [
         "./build/package/helpers/geos.helpers.esm.d.ts"
       ]
@@ -31,6 +39,9 @@
   "files": [
     "build/package/geos.esm.js",
     "build/package/geos.esm.d.ts",
+    "build/package/geos.slim.esm.js",
+    "build/package/geos.slim.esm.d.ts",
+    "build/package/geos.wasm",
     "build/package/helpers/geos.helpers.esm.js",
     "build/package/helpers/geos.helpers.esm.d.ts",
     "src"

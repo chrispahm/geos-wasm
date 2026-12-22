@@ -234,3 +234,65 @@ test('24: Read/Write a GeoJSON GeometryCollection with Z-Values', (t) => {
   t.equal(JSON.stringify(json), JSON.stringify(geojson))
   t.end()
 })
+
+const wktToGeojson = (wkt) => {
+  const reader = geos.GEOSWKTReader_create()
+  const size = wkt.length + 1
+  const wktPtr = geos.Module._malloc(size)
+  geos.Module.stringToUTF8(wkt, wktPtr, size)
+  const geomPtr = geos.GEOSWKTReader_read(reader, wktPtr)
+  geos.Module._free(wktPtr)
+  geos.GEOSWKTReader_destroy(reader)
+  const json = geosGeomToGeojson(geomPtr, geos)
+  geos.GEOSGeom_destroy(geomPtr)
+  return json
+}
+
+test('25: Write geometries like the GEOS GeoJSON writer', (t) => {
+  const cases = [
+    ['LINEARRING (0 0, 1 0, 1 1, 0 0)', { type: 'LineString', coordinates: [[0, 0], [1, 0], [1, 1], [0, 0]] }],
+    ['LINEARRING EMPTY', { type: 'LineString', coordinates: [] }],
+    ['GEOMETRYCOLLECTION (LINEARRING Z (0 0 1, 1 0 1, 1 1 1, 0 0 1))', { type: 'GeometryCollection', geometries: [{ type: 'LineString', coordinates: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 0, 1]] }] }],
+    ['LINESTRING ZM (1 2 3 4, 5 6 7 8, 9 10 11 12)', { type: 'LineString', coordinates: [[1, 2, 3], [5, 6, 7], [9, 10, 11]] }],
+    ['LINESTRING M (1 2 4, 5 6 8)', { type: 'LineString', coordinates: [[1, 2], [5, 6]] }],
+    ['POINT M (1 2 4)', { type: 'Point', coordinates: [1, 2] }],
+    ['POINT Z (1 1 0)', { type: 'Point', coordinates: [1, 1, 0] }],
+    ['POINT EMPTY', { type: 'Point', coordinates: [] }],
+    ['MULTIPOINT Z ((1 1 0), (2 2 5))', { type: 'MultiPoint', coordinates: [[1, 1, 0], [2, 2, 5]] }],
+    ['MULTIPOINT (EMPTY, (1 1))', { type: 'MultiPoint', coordinates: [[1, 1]] }]
+  ]
+  cases.forEach(([wkt, expected]) => t.deepEqual(wktToGeojson(wkt), expected, wkt))
+  t.end()
+})
+
+test('26: Reserve enough memory for coordinates with Z', (t) => {
+  const malloc = geos.Module._malloc
+  const copy = geos.GEOSCoordSeq_copyToBuffer
+  const sizes = new Map()
+  const reserved = []
+  geos.Module._malloc = (size) => {
+    const ptr = malloc(size)
+    sizes.set(ptr, size)
+    return ptr
+  }
+  geos.GEOSCoordSeq_copyToBuffer = (seq, ptr, ...args) => {
+    reserved.push(sizes.get(ptr))
+    return copy(seq, ptr, ...args)
+  }
+  try {
+    wktToGeojson('LINESTRING Z (1 2 3, 4 5 6)')
+    wktToGeojson('LINESTRING (1 2, 4 5)')
+  } finally {
+    geos.Module._malloc = malloc
+    geos.GEOSCoordSeq_copyToBuffer = copy
+  }
+  t.deepEqual(reserved, [2 * 3 * 8, 2 * 2 * 8])
+  t.end()
+})
+
+test('27: Read coordinates where only some have a Z value', (t) => {
+  const read = coordinates => geosGeomToGeojson(geojsonToGeosGeom({ type: 'LineString', coordinates }, geos), geos).coordinates
+  t.deepEqual(read([[0, 0], [1, 1, 5]]), [[0, 0], [1, 1, 5]])
+  t.deepEqual(read([[0, 0, 1], [1, 1]]), [[0, 0, 1], [1, 1]])
+  t.end()
+})
