@@ -33,34 +33,36 @@ export default function geosGeomToGeojson (geomPtr, geos) {
     if (!seqPtr) {
       return null
     }
-    const sizePtr = geos.Module._malloc(4)
-    geos.GEOSCoordSeq_getSize(seqPtr, sizePtr)
-    const size = geos.Module.getValue(sizePtr, 'i32')
-    geos.Module._free(sizePtr)
+    // One allocation for both 32-bit outputs: the size and the dimensions
+    const outPtr = geos.Module._malloc(8)
+    geos.GEOSCoordSeq_getSize(seqPtr, outPtr)
+    geos.GEOSCoordSeq_getDimensions(seqPtr, outPtr + 4)
+    const size = geos.Module.getValue(outPtr, 'i32')
+    const hasThird = geos.Module.getValue(outPtr + 4, 'i32') > 2
+    geos.Module._free(outPtr)
     if (size === 0) {
       return []
     }
-    const coords = []
-    const coordsPtr = geos.Module._malloc(size * 2 * 8)
-    const dimPtr = geos.Module._malloc(4)
-    geos.GEOSCoordSeq_getDimensions(seqPtr, dimPtr)
-    const dim = geos.Module.getValue(dimPtr, 'i32')
-
-    geos.GEOSCoordSeq_copyToBuffer(seqPtr, coordsPtr, dim > 2, false)
+    // GEOS writes X, Y and, if requested, Z. M values are never copied, so the
+    // stride can be smaller than the dimensions of the sequence.
+    const stride = hasThird ? 3 : 2
+    const coordsPtr = geos.Module._malloc(size * stride * 8)
+    geos.GEOSCoordSeq_copyToBuffer(seqPtr, coordsPtr, hasThird, false)
     const view = new Float64Array(
       geos.Module.HEAPF64.buffer,
       coordsPtr,
-      size * dim
+      size * stride
     )
-    for (let i = 0; i < size * dim; i = i + dim) {
-      if (dim > 2) {
+    const coords = []
+    for (let i = 0; i < size * stride; i += stride) {
+      // Z is NaN where a coordinate has none, for example in XYM geometries
+      if (hasThird && !Number.isNaN(view[i + 2])) {
         coords.push([view[i], view[i + 1], view[i + 2]])
       } else {
         coords.push([view[i], view[i + 1]])
       }
     }
     geos.Module._free(coordsPtr)
-    geos.Module._free(dimPtr)
     return coords
   }
 
@@ -71,46 +73,13 @@ export default function geosGeomToGeojson (geomPtr, geos) {
   switch (geomType) {
     case geos.GEOS_POINT: {
       const seq = geos.GEOSGeom_getCoordSeq(geomPtr)
-      const coords = []
-      const sizePtr = geos.Module._malloc(4)
-      geos.GEOSCoordSeq_getSize(seq, sizePtr)
-      const size = geos.Module.getValue(sizePtr, 'i32')
-      geos.Module._free(sizePtr)
-      if (size === 1) {
-        const xPtr = geos.Module._malloc(8)
-        const yPtr = geos.Module._malloc(8)
-        const dimPtr = geos.Module._malloc(4)
-        geos.GEOSCoordSeq_getDimensions(seq, dimPtr)
-        const dim = geos.Module.getValue(dimPtr, 'i32')
-        let zPtr
-        if (dim > 2) {
-          zPtr = geos.Module._malloc(8)
-          geos.GEOSCoordSeq_getXYZ(seq, 0, xPtr, yPtr, zPtr)
-        } else {
-          geos.GEOSCoordSeq_getXY(seq, 0, xPtr, yPtr)
-        }
-        const x = geos.Module.getValue(xPtr, 'double')
-        const y = geos.Module.getValue(yPtr, 'double')
-        let z
-        if (zPtr) {
-          z = geos.Module.getValue(zPtr, 'double')
-          geos.Module._free(zPtr)
-        }
-        geos.Module._free(xPtr)
-        geos.Module._free(yPtr)
-        geos.Module._free(dimPtr)
-        if (typeof z === 'number') {
-          coords.push(x, y, z)
-        } else {
-          coords.push(x, y)
-        }
-      }
-      const pointJson = {
+      return {
         type: 'Point',
-        coordinates: coords
+        coordinates: geosCoordSeqToGeojsonCoords(seq)[0] ?? []
       }
-      return pointJson
     }
+    // GeoJSON has no LinearRing
+    case geos.GEOS_LINEARRING:
     case geos.GEOS_LINESTRING: {
       const seq = geos.GEOSGeom_getCoordSeq(geomPtr)
       const coords = geosCoordSeqToGeojsonCoords(seq)
@@ -120,7 +89,6 @@ export default function geosGeomToGeojson (geomPtr, geos) {
       }
       return lineJson
     }
-    // case geos.GEOS_LINEARRING : // ... should not happen
     case geos.GEOS_POLYGON: {
       const coords = []
       const shell = geos.GEOSGetExteriorRing(geomPtr)
@@ -152,32 +120,8 @@ export default function geosGeomToGeojson (geomPtr, geos) {
       for (let i = 0; i < numPoints; i++) {
         const point = geos.GEOSGetGeometryN(geomPtr, i)
         const seq = geos.GEOSGeom_getCoordSeq(point)
-        const xPtr = geos.Module._malloc(8)
-        const yPtr = geos.Module._malloc(8)
-        const dimPtr = geos.Module._malloc(4)
-        geos.GEOSCoordSeq_getDimensions(seq, dimPtr)
-        const dim = geos.Module.getValue(dimPtr, 'i32')
-        let zPtr
-        if (dim > 2) {
-          zPtr = geos.Module._malloc(8)
-          geos.GEOSCoordSeq_getXYZ(seq, 0, xPtr, yPtr, zPtr)
-        }
-        geos.GEOSCoordSeq_getXY(seq, 0, xPtr, yPtr)
-        const x = geos.Module.getValue(xPtr, 'double')
-        const y = geos.Module.getValue(yPtr, 'double')
-        let z
-        if (zPtr) {
-          z = geos.Module.getValue(zPtr, 'double')
-          geos.Module._free(zPtr)
-        }
-        geos.Module._free(xPtr)
-        geos.Module._free(yPtr)
-        geos.Module._free(dimPtr)
-        if (z) {
-          coords.push([x, y, z])
-        } else {
-          coords.push([x, y])
-        }
+        // Empty points have no coordinates and are left out
+        coords.push(...geosCoordSeqToGeojsonCoords(seq))
       }
       const multiPointJson = {
         type: 'MultiPoint',

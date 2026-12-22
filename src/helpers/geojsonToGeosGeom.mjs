@@ -30,8 +30,10 @@ export default function geojsonToGeosGeom (geojson, geos) {
       return null
     }
     const N = coords.length
-    const dim = coords[0].length
-    const coordArr = new Float64Array(coords.flat())
+    const dim = coords.some(coord => coord.length > 2) ? 3 : 2
+    // Every coordinate needs the same number of values; a missing Z is NaN
+    const coordArr = new Float64Array(N * dim).fill(NaN)
+    coords.forEach((coord, i) => coordArr.set(coord.slice(0, dim), i * dim))
     const coordPtr = geos.Module._malloc(N * dim * 8)
     geos.Module.HEAPF64.set(coordArr, coordPtr / 8)
     const seqPtr = geos.GEOSCoordSeq_copyFromBuffer(coordPtr, N, dim > 2, false)
