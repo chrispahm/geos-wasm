@@ -75,7 +75,9 @@ GEOS_EMCC_FLAGS += -s EXPORTED_RUNTIME_METHODS="[\
   'HEAPF32',\
   'HEAPF64',\
   'UTF8ToString',\
-  'stringToUTF8'\
+  'stringToUTF8',\
+  'stackSave',\
+  'stackRestore'\
 ]"
 ########
 # GEOS #
@@ -84,6 +86,9 @@ GEOS_EMCC_FLAGS += -s EXPORTED_RUNTIME_METHODS="[\
 GEOS_SRC = $(SRC_DIR)/geos-$(GEOS_VERSION)
 GEOS_BUILD = $(GEOS_SRC)/build-$(BUILD_ID)
 GEOS_DOCS_BUILD = $(GEOS_SRC)/docs-build
+# Performance fixes that change no results. The stamp records that they are applied.
+GEOS_PATCHES = $(wildcard $(PWD)/patches/*.patch)
+GEOS_PATCHED = $(GEOS_SRC)/.patched
 
 BATCH_SRC_DIR = src/native
 BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(BUILD_ID).o
@@ -107,11 +112,17 @@ $(BATCH_OBJ): $(BATCH_SRC_DIR)/geos_wasm_batch.cpp $(BATCH_SRC_DIR)/geos_wasm_ba
 	mkdir -p $(dir $@); \
 	$(EMXX) $(EMCC_CFLAGS) -std=c++17 -I$(ROOT_DIR)/include -c $< -o $@
 
-$(ROOT_DIR)/lib/libgeos.a: $(GEOS_BUILD)/Makefile
+$(ROOT_DIR)/lib/libgeos.a: $(GEOS_BUILD)/Makefile $(GEOS_PATCHED)
 	cmake -S $(GEOS_SRC) -B $(GEOS_DOCS_BUILD) -DBUILD_DOCUMENTATION=YES -DBUILD_TESTING=OFF; \
 	cmake --build $(GEOS_DOCS_BUILD) --target docs; \
 	cd $(GEOS_BUILD); \
 	$(EMMAKE) make -j4 install;
+
+$(GEOS_PATCHED): $(GEOS_SRC)/CMakeLists.txt $(GEOS_PATCHES)
+	cd $(GEOS_SRC) && for p in $(GEOS_PATCHES); do \
+		patch -p1 -R -f -s --dry-run < $$p > /dev/null 2>&1 || patch -p1 < $$p || exit 1; \
+	done
+	touch $@
 
 $(GEOS_BUILD)/Makefile: $(GEOS_SRC)/CMakeLists.txt
 	rm -rf $(GEOS_BUILD) $(GEOS_SRC)/CMakeFiles $(ROOT_DIR)/lib/cmake; \

@@ -1,0 +1,25 @@
+--- a/src/geom/prep/PreparedPolygonPredicate.cpp
++++ b/src/geom/prep/PreparedPolygonPredicate.cpp
+@@ -20,6 +20,7 @@
+ #include <geos/geom/prep/PreparedPolygonPredicate.h>
+ #include <geos/geom/prep/PreparedPolygon.h>
+ #include <geos/geom/Coordinate.h>
++#include <geos/geom/Envelope.h>
+ #include <geos/geom/CoordinateFilter.h>
+ #include <geos/geom/util/ComponentCoordinateExtracter.h>
+ #include <geos/geom/Location.h>
+@@ -165,7 +166,14 @@
+ {
+     algorithm::locate::SimplePointInAreaLocator piaLoc(testGeom);
+ 
++    // Most points are outside. Fetch the envelope only once, because
++    // the locator would do it again for every point.
++    const Envelope testEnv = *testGeom->getEnvelopeInternal();
++
+     for(const auto& pt : *targetRepPts) {
++        if(!testEnv.intersects(*pt)) {
++            continue;
++        }
+         const Location loc = piaLoc.locate(pt);
+         if(geom::Location::EXTERIOR != loc) {
+             return true;
