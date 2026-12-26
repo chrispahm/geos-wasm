@@ -75,15 +75,42 @@ export function initCFunctions (config = {}) {
   addGeosFunctions(Module, geos)
   addGEOSWASMBatchFunctions(Module, geos)
 
-  const lastGEOSError = null
-  // Define a function to handle errors and notices
+  // GEOS calls the error handler in the middle of its own code. An exception
+  // thrown from there skips the cleanup of GEOS, which leaks memory and stack
+  // space until the module crashes. So keep the error and throw it as soon as
+  // the GEOS function has returned.
+  let pendingError = null
   const errorHandlerPtr = geos.Module.addFunction((arg) => {
-    const message = geos.Module.UTF8ToString(arg)
-    if (errorHandler) errorHandler(message)
-    else {
-      throw new Error(message)
+    try {
+      const message = geos.Module.UTF8ToString(arg)
+      if (!errorHandler) throw new Error(message)
+      errorHandler(message)
+    } catch (error) {
+      pendingError ??= { error }
     }
   }, 'vii')
+
+  const throwPendingError = () => {
+    const { error } = pendingError
+    pendingError = null
+    throw error
+  }
+
+  const checked = (func) => (...args) => {
+    const stack = Module.stackSave()
+    let result
+    try {
+      result = func(...args)
+    } catch (error) {
+      // a callback has thrown, for example during a tree query
+      Module.stackRestore(stack)
+      // the message of GEOS explains more than a crash that follows it
+      if (pendingError) throwPendingError()
+      throw error
+    }
+    if (pendingError) throwPendingError()
+    return result
+  }
 
   const noticeHandlerPtr = geos.Module.addFunction((arg) => {
     const message = geos.Module.UTF8ToString(arg)
@@ -138,17 +165,9 @@ export function initCFunctions (config = {}) {
   // Create non reentrant versions of the functions
   Object.keys(geos).forEach((property) => {
     if (typeof geos[property] === 'function' && property.endsWith('_r')) {
-      const nonReFunctionName = property.slice(0, -2)
-      geos[nonReFunctionName] = (...args) => {
-        const result = geos[property](geos._ctx, ...args)
-        if (lastGEOSError) {
-          // console.log(lastGEOSError)
-          // lastGEOSError = null
-          // const e = new Error(lastGEOSError)
-          // throw e
-        }
-        return result
-      }
+      const func = checked(geos[property])
+      geos[property] = func
+      geos[property.slice(0, -2)] = (...args) => func(geos._ctx, ...args)
     }
   })
 

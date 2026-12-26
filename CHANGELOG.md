@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1](https://github.com/chrispahm/geos-wasm/compare/v4.1.0...v4.1.1) - 2026-12-26
+
+### Changed
+
+- Prepared polygon predicates (`GEOSPreparedContains`, `GEOSPreparedCovers`, `GEOSPreparedContainsProperly`, `GEOSPreparedIntersects`) and prepared distances are up to 5 times faster if the prepared polygon has many parts or holes. The build applies a small patch to GEOS from `patches/`; results do not change
+
+### Fixed
+
+- The module crashed after about 2,000 GEOS errors, for example when reading many invalid WKT strings, because every error left stack space behind. The same happened when a callback passed to GEOS threw an error. Errors are now thrown after the GEOS function has returned
+
 ## [4.1.0](https://github.com/chrispahm/geos-wasm/compare/v4.0.0...v4.1.0) - 2026-12-22
 
 ### Added
