@@ -54,7 +54,7 @@ test('errors in callbacks do not exhaust the module', (t) => {
     [() => { throw new Error('from callback') }, 'from callback'],
     [() => { read('NOT WKT') }, 'ParseException']
   ]) {
-    const pointer = geos.Module.addFunction(callback, 'vii')
+    const pointer = geos.Module.addFunction(callback, 'vpp')
     t.equal(countErrors(() => geos.GEOSSTRtree_query(tree, point, pointer, 0), message), 20000, message)
     t.equal(geos.Module.stackSave(), stack, 'the stack is restored')
     geos.Module.removeFunction(pointer)

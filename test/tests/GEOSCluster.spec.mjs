@@ -1,5 +1,5 @@
 import test from 'tape'
-import { destroyGeoms, geos, wktToGeom } from '../testUtils.mjs'
+import { destroyGeoms, geos, wktToGeom, readPointers } from '../testUtils.mjs'
 
 const inputWkt = 'GEOMETRYCOLLECTION (POINT (0 1), LINESTRING (0 0, 0 0.1), LINESTRING (0 0, 1 1), POINT (0.9 1), POINT (0 7))'
 
@@ -22,11 +22,11 @@ test('GEOSCluster algorithms and cluster info accessors', (t) => {
       t.equal(geos.GEOSClusterInfo_getClusterSize(clusters, 1), 1, 'second cluster contains one input')
 
       const inputsPtr = geos.GEOSClusterInfo_getInputsForClusterN(clusters, 0)
-      const inputs = Array.from(new Uint32Array(geos.Module.HEAPU32.buffer, inputsPtr, 4))
+      const inputs = readPointers(inputsPtr, 4)
       t.deepEqual(inputs, [0, 1, 2, 3], 'cluster input indices can be read')
 
       const clusterIdsPtr = geos.GEOSClusterInfo_getClustersForInputs(clusters)
-      const clusterIds = Array.from(new Uint32Array(geos.Module.HEAPU32.buffer, clusterIdsPtr, 5))
+      const clusterIds = readPointers(clusterIdsPtr, 5)
       t.deepEqual(clusterIds, [0, 0, 0, 0, 1], 'input-to-cluster mapping can be read')
       geos.GEOSFree(clusterIdsPtr)
     }
@@ -51,8 +51,8 @@ test('GEOSClusterDBSCAN handles dense and unclustered inputs', (t) => {
   const clusters = geos.GEOSClusterDBSCAN(input, 1.01, 20)
   t.equal(geos.GEOSClusterInfo_getNumClusters(clusters), 0, 'no cluster is found when minPoints exceeds the input size')
   const clusterIdsPtr = geos.GEOSClusterInfo_getClustersForInputs(clusters)
-  const clusterIds = new Uint32Array(geos.Module.HEAPU32.buffer, clusterIdsPtr, 9)
-  t.ok(Array.from(clusterIds).every((id) => id === 0xFFFFFFFF), 'unclustered inputs use GEOS_CLUSTER_NONE')
+  const clusterIds = readPointers(clusterIdsPtr, 9)
+  t.ok(clusterIds.every((id) => id === 2 ** (8 * geos.pointerSize) - 1), 'unclustered inputs use GEOS_CLUSTER_NONE')
   geos.GEOSFree(clusterIdsPtr)
   geos.GEOSClusterInfo_destroy(clusters)
 

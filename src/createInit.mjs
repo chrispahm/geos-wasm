@@ -2,13 +2,25 @@ import { initCFunctions, geos } from './allCFunctions.mjs'
 
 /**
  * Creates the init function for an Emscripten module factory.
+ * @param {function} CModule - Factory of the 32-bit module.
+ * @param {function} CModule64 - Factory of the 64-bit module, which always loads
+ * its binary from geos64.wasm.
  * @private
  */
-export function createInit (CModule) {
+export function createInit (CModule, CModule64) {
   let geosJsPromise
+  let memory64
 
   return function initGeosJs (config = {}) {
-    if (geosJsPromise) return geosJsPromise
+    if (geosJsPromise) {
+      if (config.memory64 !== undefined && Boolean(config.memory64) !== memory64) {
+        return Promise.reject(new Error(
+          `GEOS is already initialized with ${memory64 ? 64 : 32}-bit memory.`
+        ))
+      }
+      return geosJsPromise
+    }
+    memory64 = Boolean(config.memory64)
 
     const Module = geos.Module
     const { wasmUrl, wasmBinary, wasmModule } = config
@@ -51,7 +63,8 @@ export function createInit (CModule) {
         geos.finishGEOS()
       }
 
-      CModule(Module).then(() => resolve(geos), reject)
+      const createModule = memory64 ? CModule64 : CModule
+      createModule(Module).then(() => resolve(geos), reject)
     })
 
     geosJsPromise = started

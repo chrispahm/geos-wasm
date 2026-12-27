@@ -90,7 +90,7 @@ function queryCallback (itemPtr, userdata) {
 }
 
 // Create a pointer to the JS callback function
-const queryCallbackPtr = geos.Module.addFunction(queryCallback, 'vii')
+const queryCallbackPtr = geos.Module.addFunction(queryCallback, 'vpp')
 
 // Query the index with a geometry that intersects with the first item
 geos.GEOSSTRtree_query(tree, geom3, queryCallbackPtr)
@@ -98,19 +98,17 @@ geos.GEOSSTRtree_query(tree, geom3, queryCallbackPtr)
 
 ### How can I pass an array of geometries to a GEOS function?
 
-You can pass an array of geometries to a GEOS function by creating an `Int32Array` of geometry pointers,
-and subsequently set the array on the heap. The following example shows how to pass an array of WKT strings to the `GEOSPolygonize` function.
+You can pass an array of geometries to a GEOS function by writing the geometry pointers
+to the heap with `geos.writePointers`. The following example shows how to pass an array of WKT strings to the `GEOSPolygonize` function.
 
 ```js
 // Convert the input geometries to GEOS geometry pointers
 // inputsWkts is an array of WKT strings
 const inputGeoms = inputWkts.map(wktToGeom)
 
-// Create an array of geometry pointers
-const geomPtrs = new Int32Array(inputGeoms)
-// Copy the array to the heap
-const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+// Write the geometry pointers to the heap
+const geomVecPtr = geos.Module._malloc(inputGeoms.length * geos.pointerSize)
+geos.writePointers(geomVecPtr, inputGeoms)
 
 // Call the GEOSPolygonize function with the input geometries
 const outputGeomPtr = geos.GEOSPolygonize(geomVecPtr, inputGeoms.length)

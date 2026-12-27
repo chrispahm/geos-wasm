@@ -24,8 +24,6 @@
 #include <memory>
 #include <vector>
 
-static_assert(sizeof(void*) == 4, "GEOSWASM batch functions require wasm32 pointers");
-static_assert(sizeof(uintptr_t) == sizeof(uint32_t), "GEOSWASM tokens must be 32-bit");
 static_assert(
     GEOS_VERSION_MAJOR == 3 && GEOS_VERSION_MINOR == 15 && GEOS_VERSION_PATCH == 1,
     "GEOSWASM direct C++ paths require the pinned GEOS 3.15.1 ABI");
@@ -209,46 +207,46 @@ inline void resetBounds(double* bounds)
     bounds[3] = quietNaN();
 }
 
-inline bool validItemBase(uint32_t itemBase)
+inline bool validItemBase(uintptr_t itemBase)
 {
     return itemBase != 0 && itemBase % 4 == 0;
 }
 
-inline bool tokenForIndex(uint32_t itemBase, uint32_t index, uint32_t* token)
+inline bool tokenForIndex(uintptr_t itemBase, uint32_t index, uintptr_t* token)
 {
-    if(index > (kNoIndex - itemBase) / 4) {
+    if(index > (std::numeric_limits<uintptr_t>::max() - itemBase) / 4) {
         return false;
     }
-    *token = itemBase + index * 4;
+    *token = itemBase + static_cast<uintptr_t>(index) * 4;
     return true;
 }
 
 inline bool indexForToken(
     const void* item,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     uint32_t geometryCount,
     uint32_t* index)
 {
-    const uint32_t token = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item));
+    const uintptr_t token = reinterpret_cast<uintptr_t>(item);
     if(token < itemBase) {
         return false;
     }
 
-    const uint32_t offset = token - itemBase;
+    const uintptr_t offset = token - itemBase;
     if(offset % 4 != 0) {
         return false;
     }
 
-    const uint32_t candidate = offset / 4;
+    const uintptr_t candidate = offset / 4;
     if(candidate >= geometryCount) {
         return false;
     }
 
-    *index = candidate;
+    *index = static_cast<uint32_t>(candidate);
     return true;
 }
 
-inline void* itemForToken(uint32_t token)
+inline void* itemForToken(uintptr_t token)
 {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(token));
 }
@@ -304,7 +302,7 @@ static_assert(sizeof(QueryPair) == 2 * sizeof(uint32_t), "Query pairs must be co
 struct QueryState {
     std::vector<QueryPair>* pairs;
     uint32_t queryIndex;
-    uint32_t itemBase;
+    uintptr_t itemBase;
     bool failed;
 };
 
@@ -333,7 +331,7 @@ void collectQueryPair(void* item, void* userdata)
 struct DistanceState {
     const GEOSGeometry* const* treeGeometries;
     uint32_t treeGeometryCount;
-    uint32_t itemBase;
+    uintptr_t itemBase;
     bool failed;
 };
 
@@ -775,7 +773,7 @@ int GEOSWASMSTRtreeInsert_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const geometries[],
     uint32_t count,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     uint32_t* insertedCount)
 {
     if(insertedCount == nullptr) {
@@ -795,7 +793,7 @@ int GEOSWASMSTRtreeInsert_r(
                 continue;
             }
 
-            uint32_t token = 0;
+            uintptr_t token = 0;
             if(!tokenForIndex(itemBase, i, &token)) {
                 return 0;
             }
@@ -806,7 +804,7 @@ int GEOSWASMSTRtreeInsert_r(
             if(shouldInsert[i] == 0) {
                 continue;
             }
-            uint32_t token = 0;
+            uintptr_t token = 0;
             tokenForIndex(itemBase, i, &token);
             const NativeGeometry* geometry = asGeometry(geometries[i]);
             asSTRtree(tree)->insert(
@@ -825,7 +823,7 @@ int GEOSWASMSTRtreeQuery_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const queryGeometries[],
     uint32_t queryCount,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     uint32_t** resultPairs,
     uint32_t* resultPairCount)
 {
@@ -897,7 +895,7 @@ int GEOSWASMSTRtreeNearest_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const treeGeometries[],
     uint32_t treeGeometryCount,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     const GEOSGeometry* const queryGeometries[],
     uint32_t queryCount,
     uint32_t* resultIndices)

@@ -39,6 +39,17 @@ const standaloneFunctions = [
     returns: 'void'
   }
 ]
+
+// Pointers and size_t are 64 bits wide in the 64-bit build. All GEOS types that
+// are not enums are pointers, because Doxygen links drop the asterisk.
+const bindingType = (type, enumNames) => {
+  if (!type || type === 'void') return 'null'
+  const name = type.replace(/const|\s/g, '')
+  const isPointer = /[*[]/.test(type) || name === 'size_t' ||
+    (name.startsWith('GEOS') && !enumNames.has(name))
+  return isPointer ? 'pointer' : 'number'
+}
+
 const standaloneFunctionNames = new Set(standaloneFunctions.map((func) => func.name))
 
 const generateGeosFunctions = (html) => {
@@ -386,7 +397,8 @@ const generateGeosFunctions = (html) => {
       lines.push('')
     })
 
-    lines.push('export default function addGEOSFunctions(Module, geos) {')
+    const enumNames = new Set(enums.map((enumObj) => enumObj.name))
+    lines.push('export default function addGEOSFunctions(Module, geos, bind) {')
 
     lines.push('  // enums')
 
@@ -476,21 +488,18 @@ const generateGeosFunctions = (html) => {
         lines.push('   */')
 
         if (func.name.endsWith('_r')) {
-          const paramTypes = func.parameters?.map((p) => 'number') || []
-
-          const returnType = func.returnType === ('void')
-            ? 'null'
-            : 'number'
+          const paramTypes = func.parameters?.map((p) => bindingType(p.type, enumNames)) || []
+          const returnType = bindingType(func.returnType, enumNames)
           lines.push(
-            `  geos.${func.name} = Module.cwrap('${func.name}', '${returnType}', ${JSON.stringify(paramTypes)})`
+            `  geos.${func.name} = bind('${func.name}', '${returnType}', ${JSON.stringify(paramTypes)})`
           )
         } else if (func.name === 'GEOSversion') {
           lines.push(`  geos.${func.name} = Module.cwrap('GEOSversion', 'string', [])`)
         } else if (standaloneFunctionNames.has(func.name)) {
-          const paramTypes = func.parameters?.map(() => 'number') || []
-          const returnType = func.returnType === 'void' ? 'null' : 'number'
+          const paramTypes = func.parameters?.map((p) => bindingType(p.type, enumNames)) || []
+          const returnType = bindingType(func.returnType, enumNames)
           lines.push(
-            `  geos.${func.name} = Module.cwrap('${func.name}', '${returnType}', ${JSON.stringify(paramTypes)})`
+            `  geos.${func.name} = bind('${func.name}', '${returnType}', ${JSON.stringify(paramTypes)})`
           )
         } else {
           lines.push(`  geos.${func.name} = null`)

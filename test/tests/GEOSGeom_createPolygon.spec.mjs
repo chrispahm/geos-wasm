@@ -18,9 +18,9 @@ test('1: create hole polygon', (t) => {
 
   const shell = geos.GEOSGeom_createLinearRing(shellSeq)
   const hole = geos.GEOSGeom_createLinearRing(holeSeq)
-  const holes = new Uint32Array([hole])
-  const holesPtr = geos.Module._malloc(holes.length * 4)
-  geos.Module.HEAPU32.set(holes, holesPtr / 4)
+  const holes = [hole]
+  const holesPtr = geos.Module._malloc(holes.length * geos.pointerSize)
+  geos.writePointers(holesPtr, holes)
 
   const polygon = geos.GEOSGeom_createPolygon(shell, holesPtr, 1)
   const wkt = 'POLYGON((0 0, 0 10, 10 10, 10 0, 0 0),(5 5, 5 6, 6 6, 6 5, 5 5))'

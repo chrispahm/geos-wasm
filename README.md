@@ -49,6 +49,25 @@ const geos = await initGeosJs({ wasmUrl })
 
 Instead of `wasmUrl`, you can also pass the bytes (`wasmBinary`) or a compiled `WebAssembly.Module` (`wasmModule`), for example to share it with workers. Serve the file as `application/wasm`; otherwise the browser cannot compile it while streaming.
 
+### Memory limits
+
+By default, GEOS uses 32-bit memory, which can grow to 4 GB. With the experimental `memory64` option, it can grow to 16 GB:
+
+```js
+const geos = await initGeosJs({ memory64: true })
+```
+
+The 64-bit build is slower, mainly for many short calls, and needs more memory for the same geometries. Both entry points load its binary from the separate file `geos64.wasm` (also available as `geos-wasm/geos64.wasm`); the `wasmUrl`, `wasmBinary` and `wasmModule` options apply to it. It needs Chrome 133, Firefox 134, Safari 27.3, or Node.js 24. The option cannot be changed after the first call.
+
+Pointers are JavaScript numbers in both builds. Pointers and `size_t` values in WebAssembly memory, however, have 4 bytes in the 32-bit and 8 bytes in the 64-bit build. Code that supports both uses `geos.pointerSize`, `geos.readPointer` and `geos.writePointers`:
+
+```js
+const geomsPtr = geos.Module._malloc(geoms.length * geos.pointerSize)
+geos.writePointers(geomsPtr, geoms)
+```
+
+Use `p` for pointers in the signatures of callbacks, for example `geos.Module.addFunction(callback, 'vpp')`.
+
 ### Runtime requirements
 
 The module uses native WebAssembly exception handling, which is available in Chrome 95, Firefox 100, Safari 15.2, and Node.js 17 or newer.

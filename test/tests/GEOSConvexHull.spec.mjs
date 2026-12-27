@@ -37,7 +37,6 @@ initGeosJs().then(geos => {
     // Free the memory allocated for the pointers
     geos.GEOSGeom_destroy(geomPtr)
     geos.GEOSGeom_destroy(hullPtr)
-    geos.GEOSFree(hullWkt)
 
     // Destroy the reader and writer objects
     geos.GEOSWKTReader_destroy(reader)

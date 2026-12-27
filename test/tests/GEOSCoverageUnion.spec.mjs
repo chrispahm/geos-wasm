@@ -38,10 +38,10 @@ test('GEOSCoverageUnion', (t) => {
     })
 
     // Create a list of geometries
-    const geomPtrs = new Int32Array(inputGeoms)
+    const geomPtrs = inputGeoms
     // copy the array to the heap
-    const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-    geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+    const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+    geos.writePointers(geomVecPtr, geomPtrs)
 
     // Create a GEOS geometry collection from the array of pointers
     const collectionPtr = geos.GEOSGeom_createCollection(6, geomVecPtr, geomPtrs.length)

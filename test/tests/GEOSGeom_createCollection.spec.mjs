@@ -19,13 +19,13 @@ const read = (wkt) => {
 }
 
 test('1: Create collection from constant length C-array', (t) => {
-  const geoms = new Uint32Array(geomSize)
+  const geoms = new Array(geomSize)
   geoms[0] = geos.GEOSGeom_createEmptyPoint_r(handle_)
   geoms[1] = geos.GEOSGeom_createEmptyPoint_r(handle_)
   geoms[2] = geos.GEOSGeom_createEmptyPoint_r(handle_)
   // takes ownership of individual geometries
-  const geomsPtr = geos.Module._malloc(geomSize * 4)
-  geos.Module.HEAPU32.set(geoms, geomsPtr / 4)
+  const geomsPtr = geos.Module._malloc(geomSize * geos.pointerSize)
+  geos.writePointers(geomsPtr, geoms)
   const geom_ = geos.GEOSGeom_createCollection_r(handle_, 4, geomsPtr, geomSize) // geos.GEOS_MULTIPOINT
   geos.Module._free(geomsPtr)
   t.equal(geos.GEOSGetNumGeometries_r(handle_, geom_), geomSize)
@@ -34,14 +34,14 @@ test('1: Create collection from constant length C-array', (t) => {
 })
 
 test('2: Create collection from constant length std::array', (t) => {
-  const geoms = new Uint32Array([
+  const geoms = [
     geos.GEOSGeom_createEmptyLineString_r(handle_),
     geos.GEOSGeom_createEmptyLineString_r(handle_),
     geos.GEOSGeom_createEmptyLineString_r(handle_)
-  ])
+  ]
   // takes ownership of individual geometries
-  const geomsPtr = geos.Module._malloc(geomSize * 4)
-  geos.Module.HEAPU32.set(geoms, geomsPtr / 4)
+  const geomsPtr = geos.Module._malloc(geomSize * geos.pointerSize)
+  geos.writePointers(geomsPtr, geoms)
   const geom_ = geos.GEOSGeom_createCollection_r(
     handle_, 5, // GEOS_MULTILINESTRING
     geomsPtr, geoms.length
@@ -60,9 +60,8 @@ test('3: Create collection from dynamic length std::vector of geometries', (t) =
   geoms.push(geos.GEOSGeom_createEmptyPolygon_r(handle_))
   geoms.push(geos.GEOSGeom_createEmptyPolygon_r(handle_))
   // takes ownership of individual geometries
-  const geomsPtr = geos.Module._malloc(geoms.length * 4)
-  const geomsArr = new Uint32Array(geoms)
-  geos.Module.HEAPU32.set(geomsArr, geomsPtr / 4)
+  const geomsPtr = geos.Module._malloc(geoms.length * geos.pointerSize)
+  geos.writePointers(geomsPtr, geoms)
   const geom_ = geos.GEOSGeom_createCollection_r(
     handle_, 6, // geos.GEOS_MULTIPOLYGON
     geomsPtr, geoms.length
@@ -76,9 +75,8 @@ test('4: Error on invalid collection type, ownership is still transferred', (t) 
   const geoms = []
   geoms.push(geos.GEOSGeom_createEmptyPolygon_r(handle_))
   // takes ownership of individual geometries
-  const geomsPtr = geos.Module._malloc(geoms.length * 4)
-  const geomsArr = new Uint32Array(geoms)
-  geos.Module.HEAPU32.set(geomsArr, geomsPtr / 4)
+  const geomsPtr = geos.Module._malloc(geoms.length * geos.pointerSize)
+  geos.writePointers(geomsPtr, geoms)
   let geom_ = geos.GEOSGeom_createCollection_r(
     handle_, 12345,
     geomsPtr, geoms.length
@@ -117,11 +115,8 @@ test('6: Release generic collection', (t) => {
   t.ok(geoms_ !== 0)
   t.ok(ngeoms_ === 2)
 
-  const geomsArr = new Uint32Array(ngeoms_)
-  const view = new Uint32Array(geos.Module.HEAPU32.buffer, geoms_, ngeoms_)
-  for (let i = 0; i < ngeoms_; i++) {
-    geomsArr[i] = view[i]
-  }
+  const geomsArr = Array.from({ length: ngeoms_ }, (_, i) =>
+    geos.readPointer(geoms_ + i * geos.pointerSize))
 
   for (let i = 0; i < ngeoms_; i++) {
     t.ok(geos.GEOSGeomTypeId_r(handle_, geomsArr[i]) === 0) // geos.GEOS_POINT
@@ -143,11 +138,8 @@ test('7: Release typed collection', (t) => {
   t.ok(geoms_ !== 0)
   t.ok(ngeoms_ === 2)
 
-  const geomsArr = new Uint32Array(ngeoms_)
-  const view = new Uint32Array(geos.Module.HEAPU32.buffer, geoms_, ngeoms_)
-  for (let i = 0; i < ngeoms_; i++) {
-    geomsArr[i] = view[i]
-  }
+  const geomsArr = Array.from({ length: ngeoms_ }, (_, i) =>
+    geos.readPointer(geoms_ + i * geos.pointerSize))
 
   for (let i = 0; i < ngeoms_; i++) {
     t.ok(geos.GEOSGeomTypeId_r(handle_, geomsArr[i]) === 0) // geos.GEOS_POINT

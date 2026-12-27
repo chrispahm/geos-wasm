@@ -4,8 +4,8 @@ import { geos, wktToGeom, destroyGeoms } from '../testUtils.mjs'
 const Module = geos.Module
 
 function pointerArray (values) {
-  const ptr = Module._malloc(values.length * 4)
-  Module.HEAPU32.set(values.map((value) => value >>> 0), ptr >>> 2)
+  const ptr = Module._malloc(values.length * geos.pointerSize)
+  geos.writePointers(ptr, values)
   return ptr
 }
 
@@ -18,7 +18,7 @@ function float64Array (count) {
 }
 
 function readPointers (ptr, count) {
-  return Array.from(Module.HEAPU32.subarray(ptr >>> 2, (ptr >>> 2) + count))
+  return Array.from({ length: count }, (_, i) => geos.readPointer(ptr + i * geos.pointerSize))
 }
 
 function readDoubles (ptr, count) {
@@ -34,7 +34,7 @@ function destroyResultArray (ptr, count) {
   for (const geometry of readPointers(ptr, count)) {
     if (geometry) geos.GEOSGeom_destroy(geometry)
   }
-  Module.HEAPU32.fill(0, ptr >>> 2, (ptr >>> 2) + count)
+  geos.writePointers(ptr, new Array(count).fill(0))
 }
 
 function areaOf (geometry) {
@@ -151,7 +151,7 @@ test('GEOSWASM Point array I/O reads and roundtrips interleaved XY and XYZ', (t)
     t.ok(readPointers(results, 2).every((geometry) => geos.GEOSGetSRID(geometry) === 0), 'factory-created Points retain the default SRID')
     destroyResultArray(results, 2)
 
-    Module.HEAPF64.set([11, 12, NaN, -13, 14, 15], xyzCoordinates >>> 3)
+    Module.HEAPF64.set([11, 12, NaN, -13, 14, 15], xyzCoordinates / 8)
     t.equal(geos.GEOSWASMCreatePointsFromCoordinates(xyzCoordinates, 2, 3, results), 1, 'XYZ creation accepts a NaN Z ordinate')
     const nanZPoint = readPointers(results, 1)[0]
     t.equal(geos.GEOSHasZ(nanZPoint), 1, 'an explicitly XYZ result retains Z even when its value is NaN')
@@ -189,10 +189,10 @@ test('GEOSWASM Point array I/O rejects invalid inputs and resets created outputs
     t.equal(geos.GEOSWASMReadPointCoordinates(validPoints, 1, 4, coordinates), 0, 'invalid read dimension fails')
     t.equal(geos.GEOSWASMReadPointCoordinates(0, 0, 2, 0), 1, 'zero-length read succeeds')
 
-    Module.HEAPF64.set([3, 4, 5, 6], coordinates >>> 3)
+    Module.HEAPF64.set([3, 4, 5, 6], coordinates / 8)
     t.equal(geos.GEOSWASMCreatePointsFromCoordinates(coordinates, 3, 4, results), 0, 'invalid creation dimension fails')
     t.deepEqual(readPointers(results, 3), [0, 0, 0], 'invalid creation resets every output slot')
-    Module.HEAPU32.fill(0xAAAAAAAA, results >>> 2, (results >>> 2) + 3)
+    geos.writePointers(results, new Array(3).fill(0xAAAAAAAA))
     t.equal(geos.GEOSWASMCreatePointsFromCoordinates(0, 3, 2, results), 0, 'missing coordinate input fails')
     t.deepEqual(readPointers(results, 3), [0, 0, 0], 'creation failure leaves no partial outputs')
     t.equal(geos.GEOSWASMCreatePointsFromCoordinates(0, 0, 2, 0), 1, 'zero-length creation succeeds')
@@ -398,11 +398,11 @@ test('GEOSWASMBufferWithParams returns owned geometries and cleans partial failu
     t.equal(geos.GEOSisEmpty(buffered[2]), 1, 'empty input produces an empty output geometry')
 
     destroyResultArray(results, 3)
-    Module.HEAPU32.fill(0xAAAAAAAA, results >>> 2, (results >>> 2) + 3)
+    geos.writePointers(results, new Array(3).fill(0xAAAAAAAA))
     t.equal(geos.GEOSWASMBufferWithParams(invalidGeometries, 3, params, 0.5, results), 0, 'null input fails after one successful native buffer')
     t.deepEqual(readPointers(results, 3), [0, 0, 0], 'partial outputs are destroyed and all result slots reset')
 
-    Module.HEAPU32.fill(0xAAAAAAAA, results >>> 2, (results >>> 2) + 3)
+    geos.writePointers(results, new Array(3).fill(0xAAAAAAAA))
     t.equal(geos.GEOSWASMBufferWithParams(geometries, 3, 0, 0.5, results), 0, 'null params fail validation')
     t.deepEqual(readPointers(results, 3), [0, 0, 0], 'validation failure also resets outputs')
   } finally {
@@ -433,7 +433,7 @@ test('GEOSWASMClipByRect handles empty results and cleans partial failures', (t)
     t.equal(geos.GEOSisEmpty(clipped[2]), 1, 'empty input remains empty')
 
     destroyResultArray(results, 3)
-    Module.HEAPU32.fill(0xAAAAAAAA, results >>> 2, (results >>> 2) + 3)
+    geos.writePointers(results, new Array(3).fill(0xAAAAAAAA))
     t.equal(geos.GEOSWASMClipByRect(invalidGeometries, 3, 0, 0, 1, 1, results), 0, 'null input fails after one successful native clip')
     t.deepEqual(readPointers(results, 3), [0, 0, 0], 'partial clips are destroyed and all result slots reset')
   } finally {
