@@ -15,7 +15,7 @@ extern "C" {
  * These functions expose a reentrant C ABI. Hot paths use the statically
  * linked, pinned GEOS 3.15.1 C++ API where noted in the implementation; fallbacks
  * use the public GEOS C API. All counts and tokens are 32-bit and all pointers
- * are wasm32 pointers. Array elements are
+ * are native pointers (4 bytes in wasm32, 8 in wasm64). Array elements are
  * borrowed GEOS objects owned by the caller. Functions return 1 on success and
  * 0 on failure; GEOSWASMReadPointCoordinates_r additionally returns -1 when an
  * empty Point makes a transform batch ineligible. Output arrays must be
@@ -120,7 +120,7 @@ int GEOSWASMPreparedContains_r(
  *
  * Preconditions: params is non-null and every input geometry is non-null.
  * Empty geometries are accepted. results points to caller-allocated storage
- * for count wasm32 GEOSGeometry pointers and is zeroed before processing.
+ * for count GEOSGeometry pointers and is zeroed before processing.
  * A null input is treated as an error rather than being passed to GEOS.
  *
  * On success, every result is a newly allocated geometry owned by the caller;
@@ -157,7 +157,7 @@ int GEOSWASMClipByRect_r(
  * Bulk-insert original geometries into an STRtree using address-sized tokens.
  *
  * itemBase must be non-null and four-byte aligned. For original index i, the
- * inserted item pointer is the numeric wasm32 token itemBase + i * 4. The
+ * inserted item pointer is the numeric token itemBase + i * 4. The
  * helper does not read from or write to token memory; the caller typically
  * reserves count * 4 bytes so these tokens cannot collide with other uses.
  * Null and empty geometries are skipped. Every other original position,
@@ -172,7 +172,7 @@ int GEOSWASMSTRtreeInsert_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const geometries[],
     uint32_t count,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     uint32_t* insertedCount);
 
 /**
@@ -195,7 +195,7 @@ int GEOSWASMSTRtreeQuery_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const queryGeometries[],
     uint32_t queryCount,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     uint32_t** resultPairs,
     uint32_t* resultPairCount);
 
@@ -219,7 +219,7 @@ int GEOSWASMSTRtreeNearest_r(
     GEOSSTRtree* tree,
     const GEOSGeometry* const treeGeometries[],
     uint32_t treeGeometryCount,
-    uint32_t itemBase,
+    uintptr_t itemBase,
     const GEOSGeometry* const queryGeometries[],
     uint32_t queryCount,
     uint32_t* resultIndices);

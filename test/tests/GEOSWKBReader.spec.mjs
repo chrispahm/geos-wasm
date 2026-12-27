@@ -44,10 +44,10 @@ test('GEOSWKBReader', async (t) => {
   geos.GEOSSetSRID(geomPtr, 4326)
 
   // Convert the GEOS geometry to a WKB hex string
-  const sizeWkbPtr = geos.Module._malloc(4)
+  const sizeWkbPtr = geos.Module._malloc(geos.pointerSize)
   const wkbHexPointer = geos.GEOSWKBWriter_writeHEX(writer, geomPtr, sizeWkbPtr)
   // read the size
-  const wkbSize = geos.Module.getValue(sizeWkbPtr, 'i32')
+  const wkbSize = geos.readPointer(sizeWkbPtr)
 
   const wkbHex = geos.Module.UTF8ToString(wkbHexPointer)
 

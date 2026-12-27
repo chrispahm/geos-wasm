@@ -19,8 +19,8 @@ const geomToWkt = (geomPtr) => {
 // Define a test case for GEOSSegmentIntersection
 test('GEOSSegmentIntersection', (t) => {
   // Create two empty pointers where the x and y coordinates (double) of the segments will be stored
-  const cxPtr = geos.Module._malloc(4)
-  const cyPtr = geos.Module._malloc(4)
+  const cxPtr = geos.Module._malloc(8)
+  const cyPtr = geos.Module._malloc(8)
 
   // Compute the intersection point of the segments
   geos.GEOSSegmentIntersection(0, 0, 10, 10, 0, 10, 10, 0, cxPtr, cyPtr)

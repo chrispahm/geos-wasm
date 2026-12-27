@@ -29,9 +29,9 @@ const geomPtr = geos.GEOSWKTReader_read(reader, wktPtr)
 geos.Module._free(wktPtr)
 
 // Write the GEOS geometry into a WKB buffer
-const wkbSizePtr = geos.Module._malloc(4) // Allocate memory for the size of the buffer
+const wkbSizePtr = geos.Module._malloc(geos.pointerSize) // Allocate memory for the size of the buffer
 const wkbBufferPtr = geos.GEOSWKBWriter_write(wkbWriter, geomPtr, wkbSizePtr) // Write the buffer and get its pointer
-const wkbSize = geos.Module.getValue(wkbSizePtr, 'i32') // Get the size of the buffer
+const wkbSize = geos.readPointer(wkbSizePtr) // Get the size of the buffer
 
 // Convert the WKB buffer into a Uint8Array
 const wkbBuffer = new Uint8Array(new Uint8Array(geos.Module.HEAPU8.buffer, wkbBufferPtr, wkbSize))

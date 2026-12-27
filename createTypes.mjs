@@ -143,6 +143,12 @@ export interface geos {
   ${templateData.filter((identifier) => identifier.kind === 'enum').map(({ name }) => `${name.replace('geos.', '')}: typeof ${name.replace('geos.', '')}`).join('\n  ')}
   ${allFunctionsTypes.join('\n  ')}
   Module: Module;
+  /** Size of a pointer (and of size_t) in bytes: 4, or 8 with the memory64 option. */
+  pointerSize: 4 | 8;
+  /** Read a pointer or size_t from WebAssembly memory. */
+  readPointer(address: number): number;
+  /** Write consecutive pointers (geos.pointerSize bytes each) to WebAssembly memory. */
+  writePointers(address: number, values: ArrayLike<number>): void;
 }
 
 export interface Config {
@@ -154,13 +160,21 @@ export interface Config {
   errorHandler?: (message: string) => void;
   noticeHandler?: (message: string) => void;
   /**
-    * URL of geos.wasm. Only used by "geos-wasm/slim".
-    * @default geos.wasm next to the JavaScript module
+    * Use 64-bit memory, which can grow to 16 GB instead of 4 GB but is slower. The
+    * binary is always loaded from geos64.wasm. Needs Chrome 133, Firefox 134,
+    * Safari 27.3 or Node.js 24.
+    * @default false
+  */
+  memory64?: boolean;
+  /**
+    * URL of geos.wasm (geos64.wasm with memory64). The default entry point only
+    * uses it with memory64, because it embeds the 32-bit binary.
+    * @default geos.wasm or geos64.wasm next to the JavaScript module
   */
   wasmUrl?: string | URL;
-  /** Bytes of geos.wasm, used instead of fetching it. Only used by "geos-wasm/slim". */
+  /** Bytes of geos.wasm, used instead of fetching it. */
   wasmBinary?: ArrayBuffer | Uint8Array;
-  /** Compiled geos.wasm, e.g. shared with a worker. Only used by "geos-wasm/slim". */
+  /** Compiled geos.wasm, e.g. shared with a worker. */
   wasmModule?: WebAssembly.Module;
 }
 

@@ -112,6 +112,9 @@ test('GEOSWKTWriter_setOutputDimension', (t) => {
   t.end()
 })
 
-// Destroy the reader and writer
-geos.GEOSWKTReader_destroy(reader)
-geos.GEOSWKTWriter_destroy(writer)
+// Tests run after the module body, so destroy the reader and writer in a test
+test('cleanup', (t) => {
+  geos.GEOSWKTReader_destroy(reader)
+  geos.GEOSWKTWriter_destroy(writer)
+  t.end()
+})

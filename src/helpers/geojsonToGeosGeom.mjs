@@ -41,6 +41,12 @@ export default function geojsonToGeosGeom (geojson, geos) {
     return seqPtr
   }
 
+  function pointerArray (pointers) {
+    const address = geos.Module._malloc(pointers.length * geos.pointerSize)
+    geos.writePointers(address, pointers)
+    return address
+  }
+
   switch (geojson.type) {
     case 'Feature':
       return geojsonToGeosGeom(geojson.geometry, geos)
@@ -53,9 +59,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
         geojson.features.forEach((feature) => {
           geoms.push(geojsonToGeosGeom(feature.geometry, geos))
         })
-        const geomsPtr = geos.Module._malloc(geoms.length * 4)
-        const geomsArr = new Uint32Array(geoms)
-        geos.Module.HEAPU32.set(geomsArr, geomsPtr / 4)
+        const geomsPtr = pointerArray(geoms)
         const multiGeomsPtr = geos.GEOSGeom_createCollection(
           7, // geos.GEOS_GEOMETRYCOLLECTION
           geomsPtr,
@@ -73,9 +77,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
         geojson.geometries.forEach((feature) => {
           geoms.push(geojsonToGeosGeom(feature, geos))
         })
-        const geomsPtr = geos.Module._malloc(geoms.length * 4)
-        const geomsArr = new Uint32Array(geoms)
-        geos.Module.HEAPU32.set(geomsArr, geomsPtr / 4)
+        const geomsPtr = pointerArray(geoms)
         const multiGeomsPtr = geos.GEOSGeom_createCollection(
           geos.GEOS_GEOMETRYCOLLECTION,
           geomsPtr,
@@ -118,9 +120,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
         }
         let holesPtr = null
         if (holes.length > 0) {
-          const holesArr = new Uint32Array(holes)
-          holesPtr = geos.Module._malloc(holes.length * 4)
-          geos.Module.HEAPU32.set(holesArr, holesPtr / 4)
+          holesPtr = pointerArray(holes)
         }
         const polyPtr = geos.GEOSGeom_createPolygon(
           shell,
@@ -150,9 +150,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
             points.push(geos.GEOSGeom_createPoint(seq))
           }
         }
-        const pointsPtr = geos.Module._malloc(points.length * 4)
-        const pointsArr = new Uint32Array(points)
-        geos.Module.HEAPU32.set(pointsArr, pointsPtr / 4)
+        const pointsPtr = pointerArray(points)
         const multiPointPtr = geos.GEOSGeom_createCollection(
           4, // geos.GEOS_MULTIPOINT
           pointsPtr,
@@ -170,9 +168,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
           const seq = geojsonCoordsToGeosCoordSeq(geojson.coordinates[i])
           lines.push(geos.GEOSGeom_createLineString(seq))
         }
-        const linesPtr = geos.Module._malloc(lines.length * 4)
-        const linesArr = new Uint32Array(lines)
-        geos.Module.HEAPU32.set(linesArr, linesPtr / 4)
+        const linesPtr = pointerArray(lines)
         const multiLinePtr = geos.GEOSGeom_createCollection(
           5, // geos.GEOS_MULTILINESTRING
           linesPtr,
@@ -202,9 +198,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
           }
           let holesPtr = null
           if (holes.length > 0) {
-            const holesArr = new Uint32Array(holes)
-            holesPtr = geos.Module._malloc(holes.length * 4)
-            geos.Module.HEAPU32.set(holesArr, holesPtr / 4)
+            holesPtr = pointerArray(holes)
           }
           const polyPtr = geos.GEOSGeom_createPolygon(
             shell,
@@ -216,9 +210,7 @@ export default function geojsonToGeosGeom (geojson, geos) {
           }
           polygons.push(polyPtr)
         }
-        const polygonsPtr = geos.Module._malloc(polygons.length * 4)
-        const polygonsArr = new Uint32Array(polygons)
-        geos.Module.HEAPU32.set(polygonsArr, polygonsPtr / 4)
+        const polygonsPtr = pointerArray(polygons)
         const multiPolyPtr = geos.GEOSGeom_createCollection(
           geos.GEOS_MULTIPOLYGON,
           polygonsPtr,

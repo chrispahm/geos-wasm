@@ -8,7 +8,7 @@ test('Test custom message handlers', async (t) => {
   const errorHandler = geos.Module.addFunction((arg, bla) => {
     const message = geos.Module.UTF8ToString(arg)
     console.error('errorHandler', message)
-  }, 'vii')
+  }, 'vpp')
 
   geos.GEOSContext_setErrorMessageHandler_r(ctx, errorHandler)
 

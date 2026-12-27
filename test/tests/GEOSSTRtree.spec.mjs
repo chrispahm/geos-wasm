@@ -66,7 +66,7 @@ test('GEOSSTRtree test', function (t) {
   }
 
   // Create a pointer to the JS callback function
-  const queryCallbackPtr = geos.Module.addFunction(queryCallback, 'vii')
+  const queryCallbackPtr = geos.Module.addFunction(queryCallback, 'vpp')
 
   // Query the index with a geometry that intersects with the first item
   geos.GEOSSTRtree_query(tree, geom3, queryCallbackPtr)

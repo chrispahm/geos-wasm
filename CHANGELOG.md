@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Experimental `memory64` option of `initGeosJs()`, which uses 64-bit memory that can grow to 16 GB. Its binary is the separate file `geos64.wasm`
+- `geos.pointerSize`, `geos.readPointer()` and `geos.writePointers()` for pointers in WebAssembly memory
+- `p` in the signatures of `Module.addFunction()` passes pointers to callbacks as unsigned numbers
+
+### Changed
+
+- The memory can grow to 4 GB instead of 2 GB. Pointers above 2 GB are returned as unsigned numbers. Code that calculates indices with `ptr >> 2` must use `ptr / 4` or `ptr >>> 2`
+
 ## [4.1.1](https://github.com/chrispahm/geos-wasm/compare/v4.1.0...v4.1.1) - 2026-12-26
 
 ### Changed

@@ -52,10 +52,10 @@ test('GEOSPolygonize', function (t) {
   const inputGeoms = inputWkts.map(wktToGeom)
 
   // Create a list of geometries
-  const geomPtrs = new Int32Array(inputGeoms)
+  const geomPtrs = inputGeoms
   // copy the array to the heap
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   // Call the GEOSPolygonize function with the input geometries
   const outputGeomPtr = geos.GEOSPolygonize(geomVecPtr, inputGeoms.length)
@@ -87,9 +87,9 @@ test('GEOSPolygonize_getCutEdges - 1', function (t) {
   ]
 
   const geoms = wkts.map(wktToGeom)
-  const geomPtrs = new Int32Array(geoms)
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomPtrs = geoms
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   const gPtr = geos.GEOSPolygonizer_getCutEdges(geomVecPtr, geoms.length)
 
@@ -114,9 +114,9 @@ test('GEOSPolygonize_getCutEdges - 2', function (t) {
   ]
 
   const geoms = wkts.map(wktToGeom)
-  const geomPtrs = new Int32Array(geoms)
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomPtrs = geoms
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   const gPtr = geos.GEOSPolygonizer_getCutEdges(geomVecPtr, geoms.length)
 
@@ -137,9 +137,9 @@ test('GEOSPolygonize_valid - 3', function (t) {
   ]
 
   const geoms = wkts.map(wktToGeom)
-  const geomPtrs = new Int32Array(geoms)
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomPtrs = geoms
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   // GEOSPolygonize gives us a collection of two polygons
   let gPtr = geos.GEOSPolygonize(geomVecPtr, geoms.length)
@@ -165,9 +165,9 @@ test('GEOSPolygonize_valid - 4', function (t) {
   ]
 
   const geoms = wkts.map(wktToGeom)
-  const geomPtrs = new Int32Array(geoms)
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomPtrs = geoms
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   const gPtr = geos.GEOSPolygonize_valid(geomVecPtr, geoms.length)
 
@@ -188,9 +188,9 @@ test('GEOSPolygonize_valid - 5', function (t) {
   ]
 
   const geoms = wkts.map(wktToGeom)
-  const geomPtrs = new Int32Array(geoms)
-  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geomPtrs.BYTES_PER_ELEMENT)
-  geos.Module.HEAP32.set(geomPtrs, geomVecPtr >> 2)
+  const geomPtrs = geoms
+  const geomVecPtr = geos.Module._malloc(geomPtrs.length * geos.pointerSize)
+  geos.writePointers(geomVecPtr, geomPtrs)
 
   const gPtr = geos.GEOSPolygonize_valid(geomVecPtr, geoms.length)
 
@@ -206,17 +206,17 @@ test('GEOSPolygonize_valid - 5', function (t) {
 
 test('GEOSPolygonize_full - 6', function (t) {
   const geom1Ptr = wktToGeom('MULTILINESTRING ((0 0, 1 0, 1 1, 0 1, 0 0),  (0 0, 0.5 0.5),  (1 1, 2 2, 1 2, 2 1, 1 1))')
-  const cutsPtr = geos.Module._malloc(4)
-  geos.Module.setValue(cutsPtr, 0, 'i32')
-  const danglesPtr = geos.Module._malloc(4)
-  geos.Module.setValue(danglesPtr, 0, 'i32')
-  const invalidRingsPtr = geos.Module._malloc(4)
-  geos.Module.setValue(invalidRingsPtr, 0, 'i32')
+  const cutsPtr = geos.Module._malloc(geos.pointerSize)
+  geos.writePointers(cutsPtr, [0])
+  const danglesPtr = geos.Module._malloc(geos.pointerSize)
+  geos.writePointers(danglesPtr, [0])
+  const invalidRingsPtr = geos.Module._malloc(geos.pointerSize)
+  geos.writePointers(invalidRingsPtr, [0])
 
   const result = geos.GEOSPolygonize_full(geom1Ptr, cutsPtr, danglesPtr, invalidRingsPtr)
-  const cuts = geos.Module.getValue(cutsPtr, 'i32')
-  const dangles = geos.Module.getValue(danglesPtr, 'i32')
-  const invalidRings = geos.Module.getValue(invalidRingsPtr, 'i32')
+  const cuts = geos.readPointer(cutsPtr)
+  const dangles = geos.readPointer(danglesPtr)
+  const invalidRings = geos.readPointer(invalidRingsPtr)
   geos.Module._free(cutsPtr)
   geos.Module._free(danglesPtr)
   geos.Module._free(invalidRingsPtr)

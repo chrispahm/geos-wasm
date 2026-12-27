@@ -28,3 +28,7 @@ export function destroyGeoms (...geomPtrs) {
     if (geomPtr) geos.GEOSGeom_destroy(geomPtr)
   }
 }
+
+export function readPointers (ptr, count) {
+  return Array.from({ length: count }, (_, i) => geos.readPointer(ptr + i * geos.pointerSize))
+}

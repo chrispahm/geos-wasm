@@ -9,8 +9,10 @@ GEOS_URL = "http://download.osgeo.org/geos/geos-$(GEOS_VERSION).tar.bz2"
 PWD = $(shell pwd)
 SRC_DIR = build/native/src
 SRC_DIR_FULL = $(PWD)/$(SRC_DIR)
-# Keep artifacts of incompatible toolchains and exception models apart.
-BUILD_ID = $(EMCC_VERSION)-wasm-eh
+# BITS=64 selects the 64-bit memory build (see the geos64.js target).
+BITS ?= 32
+# Keep artifacts of incompatible toolchains, exception models and pointer sizes apart.
+BUILD_ID = $(EMCC_VERSION)-wasm-eh$(if $(filter 64,$(BITS)),-memory64)
 ROOT_DIR = $(PWD)/build/native/usr-$(BUILD_ID)
 DIST_DIR = $(PWD)/build/package
 PREFIX = --prefix=$(ROOT_DIR)
@@ -27,8 +29,17 @@ endif
 # All objects and the final link must use the same exception model.
 EH_FLAGS = -fwasm-exceptions -s SUPPORT_LONGJMP=wasm
 
+# The JavaScript API limits memories to 4 GB with 32-bit and 16 GB with 64-bit pointers.
+ifeq ($(BITS), 64)
+MEMORY_FLAGS = -s MEMORY64=1
+MAXIMUM_MEMORY = 16GB
+else
+MEMORY_FLAGS =
+MAXIMUM_MEMORY = 4GB
+endif
+
 # EMCC_CFLAGS = $(TYPE_FLAGS) $(EH_FLAGS) -s ERROR_ON_UNDEFINED_SYMBOLS=0
-EMCC_CFLAGS = $(TYPE_FLAGS) $(EH_FLAGS)
+EMCC_CFLAGS = $(TYPE_FLAGS) $(EH_FLAGS) $(MEMORY_FLAGS)
 EMMAKE ?= EMCC_CFLAGS="$(EMCC_CFLAGS)" emmake
 EMCMAKE ?= emcmake
 EMCC ?= CFLAGS="$(EMCC_CFLAGS)" emcc
@@ -48,14 +59,17 @@ GEOS_EMCC_FLAGS += -O2 --closure 1
 endif
 
 # GEOS_EMCC_FLAGS += -gsource-map -fsanitize=leak
-# The module is linked twice from the same objects:
+# The 32-bit module is linked twice from the same objects:
 # - geos.js embeds the binary. It is ~33% larger, but works in every environment
 #   without configuration (default entry point).
 # - slim/geos.js loads slim/geos.wasm, which can be streamed and cached on its own
 #   ("geos-wasm/slim" entry point).
+# The optional 64-bit module only exists as memory64/geos64.js with a separate
+# geos64.wasm, so that it does not double the size of the default entry point.
 GEOS_EMCC_FLAGS += -s ALLOW_TABLE_GROWTH=1
 GEOS_EMCC_FLAGS += -s ERROR_ON_UNDEFINED_SYMBOLS=1 -s FORCE_FILESYSTEM=0
-GEOS_EMCC_FLAGS += -s ALLOW_MEMORY_GROWTH=1 $(EH_FLAGS)
+GEOS_EMCC_FLAGS += -s ALLOW_MEMORY_GROWTH=1 -s MAXIMUM_MEMORY=$(MAXIMUM_MEMORY)
+GEOS_EMCC_FLAGS += $(EH_FLAGS) $(MEMORY_FLAGS)
 GEOS_EMCC_FLAGS += -s NODEJS_CATCH_EXIT=0 -s NODEJS_CATCH_REJECTION=0
 GEOS_EMCC_FLAGS += -s WASM=1 -s EXPORT_ES6=1 -s MODULARIZE=1 -s 'EXPORT_NAME="CModule"'
 
@@ -93,7 +107,13 @@ GEOS_PATCHED = $(GEOS_SRC)/.patched
 BATCH_SRC_DIR = src/native
 BATCH_OBJ = $(PWD)/build/native/geos_wasm_batch-$(BUILD_ID).o
 
-geos.js: $(DIST_DIR)/geos.js $(DIST_DIR)/slim/geos.js
+geos.js: $(DIST_DIR)/geos.js $(DIST_DIR)/slim/geos.js geos64.js
+
+# All 64-bit objects need other flags, so build them with a separate make
+.PHONY: geos64.js
+geos64.js:
+	$(MAKE) BITS=64 $(DIST_DIR)/memory64/geos64.js
+
 geos: $(ROOT_DIR)/lib/libgeos.a
 
 $(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
@@ -105,6 +125,12 @@ $(DIST_DIR)/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
 $(DIST_DIR)/slim/geos.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
 	mkdir -p $(DIST_DIR)/slim; \
 	cd $(DIST_DIR)/slim; \
+	EMCC_CORES=4 $(EMXX) $(BATCH_OBJ) $(ROOT_DIR)/lib/libgeos_c.a $(ROOT_DIR)/lib/libgeos.a \
+		-o $@ $(GEOS_EMCC_FLAGS);
+
+$(DIST_DIR)/memory64/geos64.js: $(ROOT_DIR)/lib/libgeos.a $(BATCH_OBJ)
+	mkdir -p $(DIST_DIR)/memory64; \
+	cd $(DIST_DIR)/memory64; \
 	EMCC_CORES=4 $(EMXX) $(BATCH_OBJ) $(ROOT_DIR)/lib/libgeos_c.a $(ROOT_DIR)/lib/libgeos.a \
 		-o $@ $(GEOS_EMCC_FLAGS);
 

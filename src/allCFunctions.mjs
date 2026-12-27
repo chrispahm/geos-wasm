@@ -1,5 +1,6 @@
 import addGeosFunctions from './addGeosFunctions.mjs'
 import addGEOSWASMBatchFunctions from './native/geosWasmBatch.mjs'
+import { addPointerHelpers, bindFunction, wrapAddFunction } from './pointers.mjs'
 
 /**
  * @module geos
@@ -65,15 +66,19 @@ export const geos = {
 }
 
 export function initCFunctions (config = {}) {
-  const { autoInit = true, errorHandler = null, noticeHandler = null } = config
+  const { autoInit = true, errorHandler = null, noticeHandler = null, memory64 = false } = config
 
   if (geos.initGEOS) return
   const Module = geos.Module
   geos._ctx = null
 
   // Add generated GEOS and manual GEOSWASM functions using side effects
-  addGeosFunctions(Module, geos)
-  addGEOSWASMBatchFunctions(Module, geos)
+  const bind = (name, returnType, argTypes) =>
+    bindFunction(Module, name, returnType, argTypes, memory64)
+  addGeosFunctions(Module, geos, bind)
+  addGEOSWASMBatchFunctions(geos, bind)
+  addPointerHelpers(Module, geos, memory64)
+  Module.addFunction = wrapAddFunction(Module.addFunction, memory64)
 
   // GEOS calls the error handler in the middle of its own code. An exception
   // thrown from there skips the cleanup of GEOS, which leaks memory and stack
@@ -88,7 +93,7 @@ export function initCFunctions (config = {}) {
     } catch (error) {
       pendingError ??= { error }
     }
-  }, 'vii')
+  }, 'vpp')
 
   const throwPendingError = () => {
     const { error } = pendingError
@@ -118,7 +123,7 @@ export function initCFunctions (config = {}) {
       if (noticeHandler) noticeHandler(message)
       else console.log(message)
     }
-  }, 'vii')
+  }, 'vpp')
 
   // Define the initGEOS and finishGEOS functions for startup and cleanup
   /**

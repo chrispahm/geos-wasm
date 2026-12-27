@@ -58,6 +58,7 @@ export default [
         name: 'copy-wasm',
         writeBundle () {
           copyFileSync('build/package/slim/geos.wasm', 'build/package/geos.wasm')
+          copyFileSync('build/package/memory64/geos64.wasm', 'build/package/geos64.wasm')
         }
       }
     ]

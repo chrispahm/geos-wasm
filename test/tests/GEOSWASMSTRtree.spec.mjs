@@ -5,33 +5,33 @@ const Module = geos.Module
 const NO_INDEX = 0xFFFFFFFF
 
 function pointerArray (values) {
-  const ptr = Module._malloc(values.length * 4)
-  Module.HEAPU32.set(values.map((value) => value >>> 0), ptr >>> 2)
+  const ptr = Module._malloc(values.length * geos.pointerSize)
+  geos.writePointers(ptr, values)
   return ptr
 }
 
 function uint32Array (count, initialValue = 0) {
   const ptr = Module._malloc(count * 4)
-  Module.HEAPU32.fill(initialValue >>> 0, ptr >>> 2, (ptr >>> 2) + count)
+  Module.HEAPU32.fill(initialValue >>> 0, ptr / 4, (ptr / 4) + count)
   return ptr
 }
 
 function readUint32 (ptr, count) {
-  return Array.from(Module.HEAPU32.subarray(ptr >>> 2, (ptr >>> 2) + count))
+  return Array.from(Module.HEAPU32.subarray(ptr / 4, (ptr / 4) + count))
 }
 
 function getUint32 (ptr) {
-  return Module.HEAPU32[ptr >>> 2]
+  return Module.HEAPU32[ptr / 4]
 }
 
 function setUint32 (ptr, value) {
-  Module.HEAPU32[ptr >>> 2] = value >>> 0
+  Module.HEAPU32[ptr / 4] = value >>> 0
 }
 
 function freeNativeQueryResult (resultPairs) {
-  const nativePairs = getUint32(resultPairs)
+  const nativePairs = geos.readPointer(resultPairs)
   if (nativePairs) Module._free(nativePairs)
-  setUint32(resultPairs, 0)
+  geos.writePointers(resultPairs, [0])
 }
 
 test('GEOSWASMSTRtreeInsert and Query preserve original indices and ordering', (t) => {
@@ -49,7 +49,7 @@ test('GEOSWASMSTRtreeInsert and Query preserve original indices and ordering', (
   const skippedQueries = pointerArray([0, empty, queryNone])
   const itemBase = Module._malloc(5 * 4)
   const insertedCount = uint32Array(1, 123)
-  const resultPairs = uint32Array(1, 123)
+  const resultPairs = pointerArray([123])
   const resultPairCount = uint32Array(1, 123)
   const tree = geos.GEOSSTRtree_create(4)
 
@@ -64,7 +64,7 @@ test('GEOSWASMSTRtreeInsert and Query preserve original indices and ordering', (
       'batch bbox query succeeds'
     )
     t.equal(getUint32(resultPairCount), 6, 'six query/item pairs are returned')
-    const nativePairs = getUint32(resultPairs)
+    const nativePairs = geos.readPointer(resultPairs)
     t.ok(nativePairs !== 0, 'native result buffer is allocated')
     t.deepEqual(readUint32(nativePairs, 12), [
       0, 0, 0, 4,
@@ -138,7 +138,7 @@ test('GEOSWASMSTRtreeNearest uses native distances and defines no-result indices
     t.equal(indices[2], NO_INDEX, 'null query returns the no-result sentinel')
     t.equal(indices[3], NO_INDEX, 'empty query returns the no-result sentinel')
 
-    Module.HEAPU32.fill(123, nearest >>> 2, (nearest >>> 2) + 4)
+    Module.HEAPU32.fill(123, nearest / 4, (nearest / 4) + 4)
     t.equal(
       geos.GEOSWASMSTRtreeNearest(emptyTree, geometries, 5, itemBase, queries, 4, nearest),
       1,
@@ -146,7 +146,7 @@ test('GEOSWASMSTRtreeNearest uses native distances and defines no-result indices
     )
     t.deepEqual(readUint32(nearest, 4), [NO_INDEX, NO_INDEX, NO_INDEX, NO_INDEX], 'empty-tree queries all return the no-result sentinel')
 
-    Module.HEAPU32.fill(123, nearest >>> 2, (nearest >>> 2) + 4)
+    Module.HEAPU32.fill(123, nearest / 4, (nearest / 4) + 4)
     t.equal(
       geos.GEOSWASMSTRtreeNearest(tree, geometries, 5, itemBase + 2, queries, 4, nearest),
       0,

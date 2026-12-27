@@ -18,6 +18,7 @@
       "default": "./build/package/geos.slim.esm.js"
     },
     "./geos.wasm": "./build/package/geos.wasm",
+    "./geos64.wasm": "./build/package/geos64.wasm",
     "./helpers": {
       "types": "./build/package/helpers/geos.helpers.esm.d.ts",
       "default": "./build/package/helpers/geos.helpers.esm.js"
@@ -42,6 +43,7 @@
     "build/package/geos.slim.esm.js",
     "build/package/geos.slim.esm.d.ts",
     "build/package/geos.wasm",
+    "build/package/geos64.wasm",
     "build/package/helpers/geos.helpers.esm.js",
     "build/package/helpers/geos.helpers.esm.d.ts",
     "src"

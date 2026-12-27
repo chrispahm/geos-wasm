@@ -59,11 +59,11 @@ test('GEOSGeom_transformXY test', function (t) {
     return 1
   }
   // Add the callback function to the C table
-  const transformCallbackPtr = geos.Module.addFunction(_transformXYZ, 'iiii')
+  const transformCallbackPtr = geos.Module.addFunction(_transformXYZ, 'ippp')
   // When the GEOSGeom_transformXYZ function will be released in GEOS 3.14, we can
   // use the same callback function, but need to update the function signature to
   // accept 3 arguments instead of 2.
-  // const transformCallbackPtrXYZ = geos.Module.addFunction(_transformXYZ, 'iiiii')
+  // const transformCallbackPtrXYZ = geos.Module.addFunction(_transformXYZ, 'ipppp')
 
   // Transform the geometry
   const updatedGeom1 = geos.GEOSGeom_transformXY(geom1, transformCallbackPtr)

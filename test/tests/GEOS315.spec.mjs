@@ -50,7 +50,7 @@ test('GEOSGeom_transformXYZ transforms all three ordinates', (t) => {
     geos.Module.setValue(yPtr, geos.Module.getValue(yPtr, 'double') * 3, 'double')
     geos.Module.setValue(zPtr, geos.Module.getValue(zPtr, 'double') * 4, 'double')
     return 1
-  }, 'iiiii')
+  }, 'ipppp')
   const result = geos.GEOSGeom_transformXYZ(input, callbackPtr, 0)
 
   t.ok(result, 'transformation returns a geometry')
@@ -110,11 +110,11 @@ test('GEOSHausdorffDistanceDensifyWithPoints returns distance and witness points
 
 test('GEOSisSimpleDetail returns self-intersection locations', (t) => {
   const input = wktToGeom('LINESTRING (0 0, 2 2, 1 2, 1 0)')
-  const resultPtr = geos.Module._malloc(4)
-  geos.Module.setValue(resultPtr, 0, 'i32')
+  const resultPtr = geos.Module._malloc(geos.pointerSize)
+  geos.writePointers(resultPtr, [0])
 
   const status = geos.GEOSisSimpleDetail(input, 0, resultPtr)
-  const intersection = geos.Module.getValue(resultPtr, 'i32')
+  const intersection = geos.readPointer(resultPtr)
   t.equal(status, 0, 'self-intersecting line is not simple')
   t.ok(intersection, 'an intersection geometry is returned')
   t.equal(geomToWkt(intersection, 1), 'POINT (1 1)', 'intersection location is correct')
@@ -130,12 +130,11 @@ test('GEOSMinimumSpanningTree marks selected edges and component IDs', (t) => {
     wktToGeom('LINESTRING (10 0, 5 10)'),
     wktToGeom('LINESTRING (5 10, 0 0)')
   ]
-  const inputArray = new Uint32Array(inputs)
-  const inputsPtr = geos.Module._malloc(inputArray.byteLength)
-  geos.Module.HEAPU32.set(inputArray, inputsPtr / 4)
+  const inputsPtr = geos.Module._malloc(inputs.length * geos.pointerSize)
+  geos.writePointers(inputsPtr, inputs)
 
   const resultPtr = geos.GEOSMinimumSpanningTree(inputsPtr, inputs.length)
-  const result = Array.from(new Uint32Array(geos.Module.HEAPU32.buffer, resultPtr, inputs.length))
+  const result = inputs.map((_, i) => geos.readPointer(resultPtr + i * geos.pointerSize))
   const selected = result.filter((id) => id > 0)
 
   t.ok(resultPtr, 'spanning tree returns a result array')
@@ -208,11 +207,11 @@ test('GEOS context progress and interruption callbacks are invoked', (t) => {
   let interruptCalls = 0
   const progressPtr = geos.Module.addFunction((progress) => {
     progressValues.push(progress)
-  }, 'vdii')
+  }, 'vdpp')
   const interruptPtr = geos.Module.addFunction(() => {
     interruptCalls++
     return 0
-  }, 'ii')
+  }, 'ip')
 
   geos.GEOSContext_setProgressCallback(progressPtr, 0)
   geos.GEOSContext_setInterruptCallback(interruptPtr, 0)
